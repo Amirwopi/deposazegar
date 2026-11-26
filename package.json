@@ -10,7 +10,9 @@
     "copy:assets": "node scripts/copy-assets.js",
     "test": "node scripts/seo-audit.js",
     "assets": "node scripts/process-assets.js",
+    "zip": "node scripts/package-zip.js",
     "build": "npm run clean && npm run build:css && npm run build:pages && npm run copy:assets && npm run test && node scripts/build-complete.js",
+    "build:zip": "npm run build && npm run zip",
     "dev": "npx tailwindcss -i ./assets/css/input.css -o ./assets/css/style.css --watch",
     "generate": "npm run build:pages",
     "start": "serve public_html_ready"

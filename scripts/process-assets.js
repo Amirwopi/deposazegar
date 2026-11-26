@@ -136,6 +136,11 @@ async function processAssets() {
     .png({ compressionLevel: 9 })
     .toFile(path.join(imagesDir, 'apple-touch-icon.png'));
 
+  await sharp(path.join(imagesDir, 'brand-mark.svg'), { density: 288 })
+    .resize(512, 512)
+    .png({ compressionLevel: 9 })
+    .toFile(path.join(imagesDir, 'brand-mark.png'));
+
   const results = [];
   for (const [filename] of managedImages) {
     const jpg = fs.statSync(path.join(imagesDir, `${filename}.jpg`)).size;

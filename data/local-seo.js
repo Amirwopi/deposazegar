@@ -192,16 +192,16 @@ for (const [name, slug, cityKey, regionNumber, nearby, audience, access, example
 
 const localPages = Object.entries(localProfiles).map(([slug, profile]) => ({
   slug,
-  title: `اجاره انبار در ${profile.name} | انبار امن وسایل منزل و شرکت`,
-  description: `اجاره انبار در ${profile.name} برای وسایل منزل، اسباب کشی، بازسازی و نگهداری کوتاه مدت یا بلندمدت؛ مشاوره رایگان، حمل ونقل و انتخاب متراژ مناسب. تماس سریع.`,
+  title: `اجاره انبار در ${profile.name} | انبار وسایل | دپو سازگار`,
+  description: `اجاره انبار در ${profile.name} برای وسایل منزل، اسباب‌کشی، بازسازی و نگهداری کوتاه‌مدت یا بلندمدت؛ مشاوره رایگان، حمل‌ونقل و انتخاب متراژ مناسب. تماس سریع.`,
   h1: `اجاره انبار در ${profile.name}`,
   type: 'local'
 }));
 
 const districtPages = Object.entries(districtProfiles).map(([slug, profile]) => ({
   slug,
-  title: `اجاره انبار در ${profile.label} | راهنمای محله ها`,
-  description: `اجاره انبار در ${profile.label} برای وسایل منزل و کسب وکار؛ معرفی محله های مهم، مسیرهای دسترسی، انتخاب متراژ، هزینه های موثر، مشاوره رزرو و تماس سریع.`,
+  title: `اجاره انبار در ${profile.label} | دپو لوازم | دپو سازگار`,
+  description: `اجاره انبار در ${profile.label} برای وسایل منزل و کسب‌وکار؛ معرفی محله‌های مهم، مسیرهای دسترسی، انتخاب متراژ، هزینه‌های مؤثر، مشاوره رزرو و تماس سریع.`,
   h1: `اجاره انبار در ${profile.label}`,
   type: 'district'
 }));

@@ -4,11 +4,11 @@
 
 ## مراحل آپلود در cPanel یا DirectAdmin
 
-1. روی سیستم محلی دستور `npm run build` را اجرا کنید.
+1. روی سیستم محلی دستور `npm run build:zip` (یا `npm run build`) را اجرا کنید.
 2. وارد File Manager هاست شوید.
 3. پوشه `public_html` دامنه را باز کنید.
-4. تمام محتوای داخل `public_html_ready/` را در `public_html` آپلود کنید.
-5. مطمئن شوید `index.html` مستقیماً داخل `public_html` قرار گرفته، نه داخل یک پوشه اضافی.
+4. فایل `public_html_ready.zip` را داخل `public_html` آپلود و Extract کنید (یا تمام محتوای داخل `public_html_ready/` را مستقیم آپلود کنید).
+5. مطمئن شوید `index.html` و `.htaccess` مستقیماً داخل `public_html` قرار گرفته‌اند، نه داخل یک پوشه اضافی. (در File Manager گزینه Show Hidden Files را فعال کنید تا `.htaccess` دیده شود.)
 6. SSL را فعال و ریدایرکت HTTP به HTTPS را تنظیم کنید.
 7. آدرس `https://deposazegar.com/sitemap.xml` را در Google Search Console ثبت کنید.
 8. مطمئن شوید PHP اجازه ساخت فایل در پوشه `storage/` را دارد؛ معمولاً سطح دسترسی ۷۵۰ یا ۷۵۵ برای پوشه کافی است.

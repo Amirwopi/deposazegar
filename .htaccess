@@ -5,97 +5,103 @@
 
 DirectoryIndex index.html
 Options -Indexes
+AddDefaultCharset UTF-8
+ErrorDocument 404 /404.html
 
 # -------------------------------
 # Force HTTPS + non-www
 # Canonical: https://deposazegar.com/
 # -------------------------------
 <IfModule mod_rewrite.c>
-  RewriteEngine On
+RewriteEngine On
 
-  RewriteCond %{HTTPS} !=on [OR]
-  RewriteCond %{HTTP_HOST} ^www\.deposazegar\.com$ [NC,OR]
-  RewriteCond %{HTTP_HOST} ^(?:www\.)?deposazegar\.ir$ [NC]
-  RewriteRule ^ https://deposazegar.com%{REQUEST_URI} [R=301,L,NE]
+RewriteCond % { REQUEST_URI } !^/\.well-known/acme-challenge/
+RewriteCond % { HTTPS } !=on
+RewriteCond % { HTTP:X-Forwarded-Proto } !^https$ [NC]
+RewriteRule ^ https://deposazegar.com% { REQUEST_URI } [R=301, L, NE]
+
+RewriteCond % { HTTP_HOST } ^www\.deposazegar\.com$ [NC, OR]
+RewriteCond % { HTTP_HOST } ^(?:www\.)?deposazegar\.ir$ [NC]
+RewriteRule ^ https://deposazegar.com% { REQUEST_URI } [R=301, L, NE]
 </IfModule>
 
 # -------------------------------
 # MIME Types
 # -------------------------------
 <IfModule mod_mime.c>
-  AddType image/webp .webp
-  AddType image/svg+xml .svg
-  AddType font/woff2 .woff2
-  AddType application/xml .xml
+AddType image/webp .webp
+AddType image/svg+xml .svg
+AddType font/woff2 .woff2
+AddType application/xml .xml
 </IfModule>
 
 # -------------------------------
 # Compression
 # -------------------------------
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html
-  AddOutputFilterByType DEFLATE text/plain
-  AddOutputFilterByType DEFLATE text/css
-  AddOutputFilterByType DEFLATE text/xml
-  AddOutputFilterByType DEFLATE application/xml
-  AddOutputFilterByType DEFLATE application/javascript
-  AddOutputFilterByType DEFLATE application/json
-  AddOutputFilterByType DEFLATE application/ld+json
-  AddOutputFilterByType DEFLATE image/svg+xml
+AddOutputFilterByType DEFLATE text/html
+AddOutputFilterByType DEFLATE text/plain
+AddOutputFilterByType DEFLATE text/css
+AddOutputFilterByType DEFLATE text/xml
+AddOutputFilterByType DEFLATE application/xml
+AddOutputFilterByType DEFLATE application/javascript
+AddOutputFilterByType DEFLATE application/json
+AddOutputFilterByType DEFLATE application/ld+json
+AddOutputFilterByType DEFLATE image/svg+xml
 </IfModule>
 
 # -------------------------------
 # Browser Cache
 # -------------------------------
 <IfModule mod_expires.c>
-  ExpiresActive On
+ExpiresActive On
 
-  ExpiresByType text/html "access plus 0 seconds"
-  ExpiresByType text/css "access plus 1 year"
-  ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType text/html "access plus 0 seconds"
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 year"
 
-  ExpiresByType image/webp "access plus 1 year"
-  ExpiresByType image/jpeg "access plus 1 year"
-  ExpiresByType image/png "access plus 1 year"
-  ExpiresByType image/svg+xml "access plus 1 year"
-  ExpiresByType image/x-icon "access plus 1 year"
+ExpiresByType image/webp "access plus 1 year"
+ExpiresByType image/jpeg "access plus 1 year"
+ExpiresByType image/png "access plus 1 year"
+ExpiresByType image/svg+xml "access plus 1 year"
+ExpiresByType image/x-icon "access plus 1 year"
 
-  ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType font/woff2 "access plus 1 year"
 
-  ExpiresByType application/xml "access plus 1 day"
-  ExpiresByType text/xml "access plus 1 day"
-  ExpiresByType text/plain "access plus 1 day"
+ExpiresByType application/xml "access plus 1 day"
+ExpiresByType text/xml "access plus 1 day"
+ExpiresByType text/plain "access plus 1 day"
 </IfModule>
 
 # -------------------------------
 # Cache-Control Headers
 # -------------------------------
 <IfModule mod_headers.c>
-  <FilesMatch "\.(?:webp|jpe?g|png|svg|ico|woff2)$">
-    Header set Cache-Control "public, max-age=31536000, immutable"
-  </FilesMatch>
+<FilesMatch "\.(?:webp|jpe?g|png|svg|ico|woff2)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
 
-  <FilesMatch "\.(?:css|js)$">
-    Header set Cache-Control "public, max-age=31536000, immutable"
-  </FilesMatch>
+<FilesMatch "\.(?:css|js)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
 
-  <FilesMatch "\.(?:html)$">
-    Header set Cache-Control "no-cache, must-revalidate"
-  </FilesMatch>
+<FilesMatch "\.(?:html)$">
+Header set Cache-Control "no-cache, must-revalidate"
+</FilesMatch>
 
-  <FilesMatch "\.(?:xml|txt)$">
-    Header set Cache-Control "no-cache, must-revalidate"
-  </FilesMatch>
+<FilesMatch "\.(?:xml|txt)$">
+Header set Cache-Control "no-cache, must-revalidate"
+</FilesMatch>
 
-  Header always set X-Content-Type-Options "nosniff"
-  Header always set X-Frame-Options "SAMEORIGIN"
-  Header always set Referrer-Policy "strict-origin-when-cross-origin"
-  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>
 
 # -------------------------------
 # Protect hidden/system files
 # -------------------------------
 <FilesMatch "^\.">
-  Require all denied
+Require all denied
 </FilesMatch>

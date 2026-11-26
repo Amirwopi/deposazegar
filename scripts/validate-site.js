@@ -17,8 +17,10 @@ const rootDir = path.join(projectRoot, 'public_html_ready');
 const requiredSchemaTypes = ['Organization', 'LocalBusiness', 'WebSite', 'Service', 'FAQPage', 'BreadcrumbList'];
 const phoneNumbers = [
   '02188988459', '02188913383', '02188913307', '02188913308',
-  '09034386673', '09102567906', '09102369064', '09192147106', '09192147105'
+  '09034386673', '09102567906', '09102369064', '09192147106',
+  '09120285248', '09125013333'
 ];
+const removedPhones = ['09192147105', '۰۹۱۹۲۱۴۷۱۰۵'];
 const requiredBranchNames = [
   'تهرانسر',
   'چیتگر',
@@ -69,8 +71,24 @@ async function validate() {
   }
 
   const builtHtmlFiles = fs.readdirSync(rootDir).filter((file) => file.endsWith('.html'));
-  if (builtHtmlFiles.length !== pages.length) {
-    fail('public_html_ready', `expected ${pages.length} HTML files, found ${builtHtmlFiles.length}`);
+  const indexableHtmlFiles = builtHtmlFiles.filter((file) => file !== '404.html');
+  if (indexableHtmlFiles.length !== pages.length) {
+    fail('public_html_ready', `expected ${pages.length} indexable HTML files, found ${indexableHtmlFiles.length}`);
+  }
+  const notFoundPath = path.join(rootDir, '404.html');
+  if (!fs.existsSync(notFoundPath)) {
+    fail('404.html', 'missing custom 404 page');
+  } else {
+    const notFoundHtml = fs.readFileSync(notFoundPath, 'utf8');
+    if (!/<meta name="robots" content="noindex,follow">/.test(notFoundHtml)) {
+      fail('404.html', 'missing noindex,follow robots meta');
+    }
+    if (/<link rel="canonical"/.test(notFoundHtml)) {
+      fail('404.html', '404 page must not include canonical tag');
+    }
+    for (const removed of removedPhones) {
+      if (notFoundHtml.includes(removed)) fail('404.html', `contains removed phone ${removed}`);
+    }
   }
 
   for (const page of pages) {
@@ -103,6 +121,7 @@ async function validate() {
     auditRows.push({ file, wordCount, title, descriptionLength: [...metaDescription].length, h1Count, h2Count, faqCount, internalLinks: internalLinks.size });
 
     if (!title) fail(file, 'missing title');
+    if (title && [...title].length > 65) fail(file, `title length is ${[...title].length}; expected <= 65 characters`);
     if (!metaDescription) fail(file, 'missing meta description');
     if (metaDescription && ([...metaDescription].length < 140 || [...metaDescription].length > 160)) {
       fail(file, `meta description length is ${[...metaDescription].length}; expected 140–160 characters`);
@@ -142,6 +161,9 @@ async function validate() {
     if (!/https:\/\/wa\.me\/989102567906/.test(html)) fail(file, 'WhatsApp consultation CTA is missing');
     if (!/href="https:\/\/github\.com\/amirwopi"[^>]*>Amirwopi<\/a>/.test(html)) fail(file, 'Amirwopi copyright link is missing');
 
+    for (const removed of removedPhones) {
+      if (html.includes(removed)) fail(file, `contains removed phone ${removed}`);
+    }
     for (const phone of phoneNumbers) {
       const appearances = (html.match(new RegExp(phone, 'g')) || []).length;
       if (appearances < 4) fail(file, `phone ${phone} is not present in schema, CTA and footer`);
@@ -157,6 +179,8 @@ async function validate() {
         for (const type of requiredSchemaTypes) {
           if (!graphTypes.includes(type)) fail(file, `missing ${type} schema`);
         }
+        const webSiteSchema = graph.find((item) => item['@type'] === 'WebSite');
+        if (webSiteSchema?.potentialAction) fail(file, 'WebSite schema contains unused SearchAction');
         const faqSchema = graph.find((item) => item['@type'] === 'FAQPage');
         if (!faqSchema || faqSchema.mainEntity?.length !== faqCount) fail(file, 'FAQPage schema does not match visible page FAQs');
         const localBusiness = graph.find((item) => item['@type'] === 'LocalBusiness');
@@ -234,8 +258,8 @@ async function validate() {
       const first = substantialParagraphs.get(files[i]);
       const second = new Set(substantialParagraphs.get(files[j]));
       const repeated = first.filter((paragraph) => second.has(paragraph)).length;
-      if (repeated > Math.min(first.length, second.size) * 0.6) {
-        fail(`${files[i]} + ${files[j]}`, 'more than 60% of substantial paragraphs are identical');
+      if (repeated > Math.min(first.length, second.size) * 0.4) {
+        fail(`${files[i]} + ${files[j]}`, 'more than 40% of substantial paragraphs are identical');
       }
     }
   }
@@ -257,8 +281,13 @@ async function validate() {
   if ((sitemap.match(/<url>/g) || []).length !== pages.length) fail('sitemap.xml', 'URL count does not match page count');
 
   const robots = fs.readFileSync(path.join(rootDir, 'robots.txt'), 'utf8');
-  if (!/User-agent:\s*\*/.test(robots) || !/Allow:\s*\//.test(robots) || !/Sitemap:\s*https:\/\/deposazegar\.com\/sitemap\.xml/.test(robots)) {
-    fail('robots.txt', 'required allow and sitemap directives are missing');
+  if (!/User-agent:\s*\*/.test(robots)
+    || !/Allow:\s*\//.test(robots)
+    || !/Disallow:\s*\/admin\//.test(robots)
+    || !/Disallow:\s*\/api\//.test(robots)
+    || !/Disallow:\s*\/storage\//.test(robots)
+    || !/Sitemap:\s*https:\/\/deposazegar\.com\/sitemap\.xml/.test(robots)) {
+    fail('robots.txt', 'required allow, disallow and sitemap directives are missing');
   }
 
   const contactHtml = fs.readFileSync(path.join(rootDir, 'contact.html'), 'utf8');
@@ -300,6 +329,7 @@ async function validate() {
   const faviconMetadata = await sharp(path.join(rootDir, 'favicon-96.png')).metadata();
   if (faviconMetadata.width !== 96 || faviconMetadata.height !== 96) fail('favicon-96.png', 'expected 96×96');
   if (!fs.existsSync(path.join(rootDir, 'favicon.ico'))) fail('favicon.ico', 'missing root favicon');
+  if (!fs.existsSync(path.join(rootDir, 'assets', 'images', 'brand-mark.png'))) fail('assets/images/brand-mark.png', 'missing schema raster logo');
 
   const reportStatus = errors.length ? 'نیازمند اصلاح' : 'پاس';
   const report = `# گزارش ممیزی SEO دپو سازگار
@@ -314,8 +344,8 @@ async function validate() {
 - صفحات موجود در Sitemap: ${(sitemap.match(/<url>/g) || []).length}
 - Schemaهای الزامی: ${requiredSchemaTypes.join('، ')}
 - تصاویر: WebP با JPG fallback و ابعاد ذاتی کنترل‌شده
-- شماره‌های تماس: ۹ شماره در Schema، CTA، صفحه تماس و فوتر
-- تماس: پنل کشویی شامل هر ۹ شماره و CTA مشاوره واتساپ
+- شماره‌های تماس: ۱۰ شماره در Schema، CTA، صفحه تماس و فوتر (شامل ۲ شماره مدیریت)
+- تماس: پنل کشویی شامل هر ۱۰ شماره و CTA مشاوره واتساپ
 - نظر کاربران: فرم PHP، Toast داخل صفحه و بازگشت امن بدون نمایش API
 - مدیریت نظرها: ورود امن، CSRF، محدودسازی تلاش ورود، تأیید، رد، حذف و تغییر رمز
 

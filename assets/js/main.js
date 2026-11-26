@@ -26,6 +26,10 @@ document.addEventListener('DOMContentLoaded', () => {
     mobileMenu.addEventListener('click', (event) => {
       if (event.target.closest('a')) closeMenu();
     });
+
+    document.addEventListener('click', (event) => {
+      if (!mobileMenu.hidden && !event.target.closest('.site-header')) closeMenu();
+    });
   }
 
   const closeSheet = (restoreFocus = true) => {
@@ -49,6 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const openSheet = (trigger) => {
     const target = document.getElementById(trigger.dataset.sheetOpen);
     if (!target || !sheetBackdrop) return;
+    closeMenu();
     if (activeSheet) {
       const previousSheet = activeSheet;
       closeSheet(false);
@@ -184,17 +189,19 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch {
       if (commentEmpty) {
         commentEmpty.hidden = false;
-        commentEmpty.textContent = 'نظرهای تأییدشده پس از فعال شدن سرویس روی  نمایش داده می‌شوند.';
+        commentEmpty.textContent = 'نظرهای تأییدشده پس از فعال شدن سرویس روی سرور نمایش داده می‌شوند.';
       }
     }
   };
+
+  const toPersianDigits = (value) => String(value).replace(/\d/g, (digit) => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
 
   if (commentForm) {
     const startedAt = commentForm.querySelector('[name="startedAt"]');
     if (startedAt) startedAt.value = String(Date.now());
 
     const updateCounter = () => {
-      if (commentCounter && commentMessage) commentCounter.textContent = `${commentMessage.value.length} / ۶۰۰`;
+      if (commentCounter && commentMessage) commentCounter.textContent = `${toPersianDigits(commentMessage.value.length)} / ۶۰۰`;
     };
     commentMessage?.addEventListener('input', updateCounter);
     updateCounter();

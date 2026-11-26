@@ -27,7 +27,8 @@ const serviceProfiles = { ...baseServiceProfiles, ...phaseTwoServiceProfiles };
 const projectRoot = path.join(__dirname, '..');
 const outputDir = path.join(projectRoot, 'public_html_ready');
 const baseSiteUrl = 'https://deposazegar.com';
-const criticalCss = `:root{--ink:#0f172a;--forest:#0f2742;--green:#1d6fa5;--paper:#f8fafc;--line:#d7e1ea;--white:#fff}*,:before,:after{box-sizing:border-box}html{background:var(--paper)}body{margin:0;overflow-x:hidden;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;font-size:16px;line-height:1.85;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;padding-bottom:calc(4.4rem + env(safe-area-inset-bottom))}img{display:block;max-width:100%;height:auto}a{color:inherit;text-decoration:none}.container{width:min(100% - 2rem,1180px);margin-inline:auto}.site-header{position:sticky;top:0;z-index:40;border-bottom:1px solid rgb(215 225 234 / 82%);background:rgb(248 250 252 / 92%);backdrop-filter:blur(16px)}.header-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.75rem}.brand{display:flex;align-items:center;gap:.75rem;font-weight:900}.brand img{width:2.65rem;height:2.65rem}.brand-copy{display:grid;line-height:1.35}.brand-copy small{color:#475569;font-size:.78rem}.desktop-nav{display:none}.header-phone,.menu-button{border:1px solid var(--line);background:#fff;border-radius:.85rem;padding:.65rem .9rem;font:inherit}.home-hero{position:relative;display:grid;min-height:min(760px,calc(100svh - 4.75rem));overflow:hidden;place-items:center;background:var(--forest)}.home-hero-media,.home-hero-media picture{position:absolute;inset:0}.home-hero-media:after{position:absolute;inset:0;background:linear-gradient(90deg,rgb(8 27 48 / 96%),rgb(8 27 48 / 78%) 62%,rgb(8 27 48 / 48%)),linear-gradient(0deg,rgb(8 27 48 / 74%),transparent 40%);content:""}.home-hero-image{width:100%;height:100%;object-fit:cover}.home-hero-content{position:relative;z-index:1;padding-block:5rem;color:#fff}.eyebrow{color:#f59e0b;font-size:.78rem;font-weight:900}.home-hero h1{max-width:52rem;margin:.75rem 0 0;color:#fff;font-size:clamp(2.4rem,8vw,5.8rem);font-weight:900;line-height:1.35;letter-spacing:0}.home-hero-content>p{max-width:42rem;margin:1.25rem 0 0;color:rgb(255 255 255 / 84%)}.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.9rem;border:1px solid transparent;border-radius:.85rem;padding:.65rem 1rem;font-weight:900}.btn-primary{background:#f59e0b;color:#0f2742}.btn-secondary{border-color:var(--line);background:#fff;color:var(--forest)}@media (min-width:1024px){.desktop-nav{display:flex;align-items:center;gap:.2rem}.desktop-nav a{padding:.65rem .7rem;color:#334155;font-weight:800}.menu-button{display:none}}`;
+const buildDate = new Date().toISOString().slice(0, 10);
+const criticalCss = `:root{--ink:#0f172a;--forest:#0f2742;--green:#1d6fa5;--paper:#f8fafc;--line:#d7e1ea;--white:#fff}*,:before,:after{box-sizing:border-box}html{overflow-x:clip;background:var(--paper)}body{margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;font-size:16px;line-height:1.85;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;padding-bottom:calc(5.25rem + env(safe-area-inset-bottom))}img{display:block;max-width:100%;height:auto}a{color:inherit;text-decoration:none}.container{width:min(100% - 2rem,1180px);margin-inline:auto}.site-header{position:sticky;top:0;z-index:50;border-bottom:1px solid rgb(255 255 255 / 12%);background:rgb(15 39 66 / 96%);color:#fff;backdrop-filter:blur(14px)}.header-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.25rem}.brand{display:inline-flex;min-width:0;align-items:center;gap:.65rem}.brand img{width:2.45rem;height:2.45rem;flex:0 0 auto}.brand-copy{display:grid;line-height:1.25}.brand-copy strong{color:#fff;font-size:1rem;font-weight:900;white-space:nowrap}.brand-copy small{margin-top:.2rem;color:#b9d5e7;font-size:.66rem;white-space:nowrap}.desktop-nav,.header-phone{display:none}.menu-button{display:inline-grid;width:2.75rem;height:2.75rem;padding:0;place-items:center;border:1px solid rgb(255 255 255 / 28%);border-radius:.75rem;background:transparent;color:#fff}.home-hero{position:relative;display:grid;min-height:clamp(31rem,calc(100svh - 8.5rem),47.5rem);overflow:hidden;place-items:center;background:var(--forest)}.home-hero-media,.home-hero-media picture{position:absolute;inset:0}.home-hero-media:after{position:absolute;inset:0;background:linear-gradient(90deg,rgb(8 27 48 / 96%),rgb(8 27 48 / 78%) 62%,rgb(8 27 48 / 48%)),linear-gradient(0deg,rgb(8 27 48 / 74%),transparent 40%);content:""}.home-hero-image{width:100%;height:100%;object-fit:cover}.home-hero-content{position:relative;z-index:1;padding-block:2.5rem 3.25rem;color:#fff}.eyebrow{color:#15547d;font-size:.78rem;font-weight:900}.eyebrow-light{color:#fbbf24}.home-hero h1{max-width:52rem;margin:.75rem 0 0;color:#fff;font-size:clamp(2rem,7.2vw,5.4rem);font-weight:900;line-height:1.35;letter-spacing:0}.home-hero-content>p{max-width:42rem;margin:1.25rem 0 0;color:rgb(255 255 255 / 84%)}.hero-actions{display:flex;flex-direction:column;gap:.75rem;margin-top:1.75rem}.btn{display:inline-flex;min-height:3.15rem;align-items:center;justify-content:center;border:2px solid transparent;border-radius:.8rem;padding:.75rem 1.25rem;font-weight:900;line-height:1.3}.btn-primary{background:#f59e0b;color:#0f172a}.btn-secondary{border-color:var(--green);background:transparent;color:#15547d}.btn-on-dark{border-color:rgb(255 255 255 / 55%);color:#fff}@media (min-width:640px){.home-hero{min-height:min(760px,calc(100svh - 4.75rem))}.home-hero-content{padding-block:5rem}.hero-actions{flex-direction:row}}@media (min-width:900px){body{padding-bottom:0}.header-row{min-height:4.75rem}.brand img{width:2.7rem;height:2.7rem}.header-phone{display:inline-flex;align-items:center;min-height:2.75rem;margin-inline-start:auto;padding-inline:.85rem;border:1px solid rgb(255 255 255 / 24%);border-radius:.7rem;background:transparent;color:#fff;font-size:.86rem;font-weight:900;white-space:nowrap}}@media (min-width:1100px){.desktop-nav{display:flex;align-items:center;gap:clamp(.6rem,.95vw,1.05rem);font-size:.84rem;font-weight:700}.desktop-nav a{padding-block:1rem;color:rgb(255 255 255 / 92%);white-space:nowrap}.header-phone{margin-inline-start:0}.menu-button{display:none}}`;
 const assetVersion = crypto.createHash('sha256')
   .update(fs.readFileSync(path.join(outputDir, 'assets', 'css', 'style.css')))
   .update(fs.readFileSync(path.join(projectRoot, 'assets', 'js', 'main.js')))
@@ -42,9 +43,14 @@ const phones = [
   ['09102567906', '۰۹۱۰۲۵۶۷۹۰۶'],
   ['09102369064', '۰۹۱۰۲۳۶۹۰۶۴'],
   ['09192147106', '۰۹۱۹۲۱۴۷۱۰۶'],
-  ['09192147105', '۰۹۱۹۲۱۴۷۱۰۵']
+  ['09120285248', '۰۹۱۲۰۲۸۵۲۴۸'],
+  ['09125013333', '۰۹۱۲۵۰۱۳۳۳۳']
 ];
-const managementPhone = ['09192147105', '۰۹۱۹۲۱۴۷۱۰۵'];
+const managementPhones = [
+  ['09120285248', '۰۹۱۲۰۲۸۵۲۴۸'],
+  ['09125013333', '۰۹۱۲۵۰۱۳۳۳۳']
+];
+const managementPhoneSet = new Set(managementPhones.map(([raw]) => raw));
 const whatsappNumber = ['989102567906', '۰۹۱۰۲۵۶۷۹۰۶'];
 const branchGroups = [
   {
@@ -114,8 +120,11 @@ const imageMeta = {
   warehouseIntro: ['warehouse-intro', 960, 1280],
   warehouseIntroDetail: ['warehouse-intro-detail', 1280, 960],
   warehouseIntroWest: ['warehouse-intro-west', 960, 1280],
-  warehouseIntroSouth: ['warehouse-intro-south', 960, 1280]
+  warehouseIntroSouth: ['warehouse-intro-south', 960, 1280],
+  vipLock: ['vip-lock-icon', 962, 1280]
 };
+
+const slugHash = (slug = '') => [...slug].reduce((acc, ch) => (acc * 31 + ch.charCodeAt(0)) >>> 0, 7);
 
 const escapeHtml = (value = '') => value
   .replaceAll('&', '&amp;')
@@ -151,12 +160,22 @@ const whatsappButton = (label = 'مشاوره واتساپ', className = 'btn bt
   `<a class="${className}" href="https://wa.me/${whatsappNumber[0]}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(label)}">${escapeHtml(label)}</a>`;
 
 const serviceImageKey = (slug) => ({
-  'ejare-anbar-tehran': 'warehouse',
+  'ejare-anbar-tehran': 'warehouseIntroDetail',
   'ejare-anbar-containeri-tehran': 'containerExterior',
   'depo-lavazem-khaneh': 'homeGoods',
   'bastebandi-lavazem-anbar': 'packing',
   'haml-o-naghl-anbar': 'transport',
-  'chideman-anbar': 'arrangement'
+  'chideman-anbar': 'arrangement',
+  'ejare-anbar-asbabkeshi': 'transportLoading',
+  'ejare-anbar-bazsazi-khaneh': 'arrangementDetail',
+  'ejare-anbar-jahizieh': 'packingDetail',
+  'ejare-anbar-vasayel-sherkat': 'arrangementWarehouse',
+  'ejare-anbar-kootah-moddat': 'warehouseIntroWest',
+  'ejare-anbar-boland-moddat': 'vipLock',
+  'ejare-anbar-arzan-tehran': 'warehouseIntroSouth',
+  'gheymat-ejare-anbar-tehran': 'warehouseIntro',
+  'rahnamay-entekhab-metraje-anbar': 'packingMaterials',
+  'tafavot-anbar-container-kanex': 'container20'
 }[slug] || 'containerService');
 
 const sizeImageKey = (slug) => ({
@@ -168,7 +187,7 @@ const sizeImageKey = (slug) => ({
   'ejare-anbar-6-metri': 'packingBoxes',
   'ejare-anbar-10-metri': 'packingMaterials',
   'ejare-anbar-12-metri': 'arrangementWarehouse',
-  'ejare-anbar-20-metri': 'indoorWarehouse'
+  'ejare-anbar-20-metri': 'arrangementWarehouse'
 }[slug] || 'containerExterior');
 
 const locationImageKey = (slug) => ({
@@ -176,19 +195,29 @@ const locationImageKey = (slug) => ({
   'ejare-anbar-shargh-tehran': 'warehouseIntro',
   'ejare-anbar-shomal-tehran': 'warehouseIntroDetail',
   'ejare-anbar-markaz-tehran': 'shelving',
-  'ejare-anbar-jonoub-tehran': 'commercialWarehouse',
+  'ejare-anbar-jonoub-tehran': 'warehouseIntroSouth',
   'ejare-anbar-karaj': 'openContainer'
-}[slug] || 'warehouse');
+}[slug] || 'warehouseIntroDetail');
+
+const districtHeroImageKey = (slug, profile) => {
+  if (profile.city === 'کرج') return ['openContainer', 'warehouseIntroWest', 'containerExterior'][slugHash(slug) % 3];
+  return ['warehouseIntroDetail', 'warehouseIntroWest', 'warehouseIntroSouth', 'warehouseIntro', 'vipLock'][slugHash(slug) % 5];
+};
+
+const localHeroImageKey = (slug, profile) => {
+  if (profile.cityKey === 'karaj') return ['openContainer', 'warehouseIntroWest', 'containerExterior', 'vipLock'][slugHash(slug) % 4];
+  return ['warehouseIntroDetail', 'warehouseIntro', 'warehouseIntroWest', 'warehouseIntroSouth', 'vipLock', 'arrangementDetail'][slugHash(slug) % 6];
+};
 
 const infoImageKey = (slug) => ({
   about: 'officeContainer',
   contact: 'support'
-}[slug] || 'indoorWarehouse');
+}[slug] || 'warehouseIntroDetail');
 
 const branchCards = (className = '') => `<div class="branch-groups ${className}">
   ${branchGroups.map((group) => `<article class="branch-group branch-group-${group.key}">
     <div class="branch-group-heading">
-      <span aria-hidden="true">${group.key === 'west' ? 'W' : group.key === 'south' ? 'S' : 'E'}</span>
+      <span aria-hidden="true">${group.key === 'west' ? 'غرب' : group.key === 'south' ? 'جنوب' : 'شرق'}</span>
       <div><h3>${group.title}</h3><p>${group.description}</p></div>
     </div>
     <ul>
@@ -202,25 +231,29 @@ const bottomSheets = () => `
 <div class="sheet-backdrop" data-sheet-backdrop hidden></div>
 <section id="phone-sheet" class="bottom-sheet phone-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="phone-sheet-title" hidden>
   <div class="sheet-handle" aria-hidden="true"></div>
-  <div class="sheet-support-card">
-    ${picture('support', 'پشتیبانی تلفنی دپو سازگار برای انتخاب انبار', 'sheet-support-image')}
-    <div>
-      <span class="eyebrow">پاسخ‌گویی و راهنمایی</span>
-      <strong>برای انتخاب متراژ، مسیر شعبه و زمان بازدید تماس بگیرید.</strong>
-    </div>
-  </div>
   <div class="sheet-header">
     <div><span class="eyebrow">همه خطوط پاسخ‌گویی</span><h2 id="phone-sheet-title">تماس فوری با دپو سازگار</h2></div>
     <button class="sheet-close" type="button" data-sheet-close aria-label="بستن پنل تماس">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
     </button>
   </div>
-  <p class="sheet-intro">برای انتخاب متراژ، استعلام شرایط شعب و هماهنگی بازدید با یکی از شماره‌های زیر تماس بگیرید.</p>
-  <div class="sheet-phone-grid">${phoneLinks('sheet-phone-link')}</div>
-  <a class="management-phone-card" href="tel:${managementPhone[0]}" aria-label="تماس با مدیریت دپو سازگار">
-    <span>ارتباط مستقیم با مدیریت</span>
-    <strong class="dir-ltr">${managementPhone[1]}</strong>
-  </a>
+  <div class="sheet-scroll">
+    <div class="sheet-support-card">
+      ${picture('support', 'پشتیبانی تلفنی دپو سازگار برای انتخاب انبار', 'sheet-support-image')}
+      <div>
+        <span class="eyebrow">پاسخ‌گویی و راهنمایی</span>
+        <strong>برای انتخاب متراژ، مسیر شعبه و زمان بازدید تماس بگیرید.</strong>
+      </div>
+    </div>
+    <p class="sheet-intro">برای انتخاب متراژ، استعلام شرایط شعب و هماهنگی بازدید با یکی از ۱۰ شماره زیر تماس بگیرید.</p>
+    <div class="sheet-phone-grid">${phoneLinks('sheet-phone-link')}</div>
+    <div class="management-phone-card">
+      <span>ارتباط مستقیم با مدیریت</span>
+      <div class="management-sheet-links">
+        ${managementPhones.map(([raw, display]) => `<a class="management-sheet-link dir-ltr" href="tel:${raw}" aria-label="تماس مستقیم با مدیریت دپو سازگار ${display}">${display}</a>`).join('')}
+      </div>
+    </div>
+  </div>
 </section>
 <section id="locations-sheet" class="bottom-sheet locations-sheet" role="dialog" aria-modal="true" aria-labelledby="locations-sheet-title" hidden>
   <div class="sheet-handle" aria-hidden="true"></div>
@@ -260,24 +293,56 @@ const getFaqs = (page) => {
 
   const district = districtProfiles[page.slug];
   if (district) {
+    const h = slugHash(page.slug);
+    const q1 = [
+      `محله مبدأ، نوع وسایل، مدت نگهداری و نیاز به حمل را اعلام کنید. با این اطلاعات می‌توان اندازه مناسب و مسیر دسترسی از ${district.label} را بهتر مقایسه کرد.`,
+      `برای برآورد اولیه در ${district.label} کافی است فهرست اقلام بزرگ، تعداد تقریبی کارتن‌ها و زمان شروع را بگویید تا فضای نزدیک به نیاز شما بررسی شود.`
+    ][h % 2];
+    const q2 = [
+      `پوشش نهایی به ظرفیت موجود، نشانی دقیق انبار و زمان تماس وابسته است. پیش از رزرو، مسیر واقعی، هزینه حمل و شرایط ورود خودرو را برای گزینه مشخص در ${district.label} بررسی کنید.`,
+      `محله‌های ${district.neighborhoods} و حوالی آن‌ها بر اساس ظرفیت روز بررسی می‌شوند. هنگام تماس، مبدأ دقیق خود را در ${district.label} اعلام کنید تا نزدیک‌ترین شعبه پیشنهاد شود.`
+    ][h % 2];
+    const q3 = [
+      `قیمت در ${district.label} به متراژ، مدت اجاره، نوع فضای نگهداری، حجم و جنس وسایل، نیاز به بسته‌بندی، هزینه حمل و فاصله تا محل تحویل وابسته است.`,
+      `نرخ نهایی پس از مشخص شدن متراژ، مدت قرارداد، نوع انبار (متراژی یا کانتینری) و نیاز به حمل‌ونقل یا بسته‌بندی در ${district.label} اعلام می‌شود.`
+    ][h % 2];
     return [
-      [`برای اجاره انبار در ${district.label} از کجا شروع کنیم؟`, `محله مبدأ، نوع وسایل، مدت نگهداری و نیاز به حمل را اعلام کنید. با این اطلاعات می توان اندازه مناسب و مسیر دسترسی از ${district.label} را بهتر مقایسه کرد.`],
-      [`آیا همه محله های ${district.label} پوشش داده می شوند؟`, 'پوشش نهایی به ظرفیت موجود، نشانی دقیق انبار و زمان تماس وابسته است. پیش از رزرو، مسیر واقعی، هزینه حمل و شرایط ورود خودرو را برای گزینه مشخص بررسی کنید.'],
-      ['قیمت اجاره انبار در این منطقه چگونه محاسبه می شود؟', 'قیمت به متراژ، مدت اجاره، نوع فضای نگهداری، حجم و جنس وسایل، نیاز به بسته بندی، هزینه حمل و فاصله تا محل تحویل وابسته است.'],
-      ['برای وسایل منزل چه متراژی مناسب است؟', 'برای وسایل محدود، ۶ یا ۱۰ متر می تواند کافی باشد؛ برای اثاثیه بیشتر معمولاً ۱۲ یا ۲۰ متر و در بعضی موارد کانتینر ۲۰ فوت بررسی می شود.'],
-      ['آیا اجاره کانتینر یا کانکس هم قابل بررسی است؟', 'برای بار حجیم، فضای مستقل یا نگهداری طولانی تر می توان گزینه کانتینری را بررسی کرد. کانکس بیشتر برای کاربری موقت و پروژه ای مطرح می شود و باید شرایط واقعی موجود تأیید شود.']
+      [`برای اجاره انبار در ${district.label} از کجا شروع کنیم؟`, q1],
+      [`آیا همه محله‌های ${district.label} پوشش داده می‌شوند؟`, q2],
+      ['قیمت اجاره انبار در این منطقه چگونه محاسبه می‌شود؟', q3],
+      ['برای وسایل منزل چه متراژی مناسب است؟', 'برای وسایل محدود، ۶ یا ۱۰ متر می‌تواند کافی باشد؛ برای اثاثیه بیشتر معمولاً ۱۲ یا ۲۰ متر و در بعضی موارد کانتینر ۲۰ فوت بررسی می‌شود.'],
+      ['آیا اجاره کانتینر یا کانکس هم قابل بررسی است؟', 'برای بار حجیم، فضای مستقل یا نگهداری طولانی‌تر می‌توان گزینه کانتینری را بررسی کرد. کانکس بیشتر برای کاربری موقت و پروژه‌ای مطرح می‌شود و باید شرایط واقعی موجود تأیید شود.']
     ];
   }
 
   const local = localProfiles[page.slug];
   if (local) {
+    const h = slugHash(page.slug);
+    const qShort = [
+      `بسته به ظرفیت موجود و زمان شروع در ${local.regionLabel}، دوره کوتاه‌مدت قابل بررسی است. تاریخ تقریبی ورود و خروج را اعلام کنید تا حداقل مدت و شرایط تمدید روشن شود.`,
+      `بله، برای اسباب‌کشی یا بازسازی در ${local.name} می‌توان انبار کوتاه‌مدت از چند هفته تا چند ماه رزرو کرد؛ پیش از ثبت نهایی، حداقل دوره و شیوه تمدید را بپرسید.`,
+      `اگر فاصله میان تخلیه و تحویل ملک در ${local.name} کوتاه است، گزینه موقت بررسی می‌شود؛ برای اعلام دقیق هزینه، تاریخ شروع و مدت احتمالی را مشخص کنید.`
+    ][h % 3];
+    const qSize = [
+      `برای بار محدود و کارتنی در ${local.name} فضای ۶ تا ۱۰ متر نقطه شروع مناسبی است؛ برای اثاثیه کامل‌تر معمولاً ۱۲ یا ۲۰ متر و در صورت حجیم بودن بار، کانتینر ۲۰ فوت بررسی می‌شود.`,
+      `اگر تنها چند کارتن و لوازم فصلی دارید ۶ یا ۱۰ متر کافی است؛ برای جهیزیه و اسباب خانه معمولی در ${local.name} بیشتر ۱۲، ۲۰ متر یا کانتینر ۲۰ فوت انتخاب می‌شود.`,
+      `اندازه مناسب در ${local.name} به ابعاد یخچال، مبل، کمد و تعداد کارتن‌ها وابسته است؛ معمولاً بین انبار ۶ تا ۲۰ متری یا کانتینر ۱۰ تا ۴۰ فوت مقایسه انجام می‌شود.`
+    ][h % 3];
+    const qPrice = [
+      `قیمت قطعی در ${local.name} بدون مشخص شدن حجم، مدت، نوع فضا، نیاز به حمل، بسته‌بندی و فاصله تا محل تحویل قابل اعلام دقیق نیست.`,
+      `هزینه اجاره انبار برای کاربران ${local.name} بر پایه متراژ، مدت قرارداد، نوع محفظه نگهداری و خدمات جانبی مانند بسته‌بندی و باربری تعیین می‌شود.`
+    ][h % 2];
+    const qContainer = [
+      `در صورت تناسب با نوع بار و ظرفیت موجود، انبار کانتینری برای ساکنان ${local.name} قابل بررسی است. عبارت اشتباه «اجازه کانتینر» هم معمولاً همان اجاره کانتینر را منظور می‌کند.`,
+      `برای وسایل یکپارچه یا نگهداری طولانی‌تر در ${local.name} می‌توان انبار کانتینری ۱۰ تا ۴۰ فوت را انتخاب کرد؛ کانکس کاربری پروژه‌ای دارد و شرایط آن جداگانه بررسی می‌شود.`
+    ][h % 2];
     return [
-      [`آیا امکان اجاره انبار کوتاه مدت در ${local.name} وجود دارد؟`, 'بسته به ظرفیت موجود و زمان شروع، دوره کوتاه مدت قابل بررسی است. تاریخ تقریبی ورود و خروج را اعلام کنید تا حداقل مدت و شرایط تمدید روشن شود.'],
-      [`برای وسایل منزل در ${local.name} چه متراژی مناسب است؟`, 'اگر وسایل محدود و کارتنی باشد ۶ تا ۱۰ متر می تواند نقطه شروع باشد؛ برای اثاثیه کامل تر، ۱۲ یا ۲۰ متر و گاهی کانتینر ۲۰ فوت بررسی می شود.'],
-      [`آیا امکان حمل وسایل از ${local.name} تا انبار وجود دارد؟`, `هماهنگی حمل با توجه به ${local.access}، طبقه، آسانسور، محل توقف و حجم بار بررسی می شود. نشانی دقیق را پیش از اعزام خودرو تأیید کنید.`],
-      [`قیمت اجاره انبار در ${local.name} چگونه محاسبه می شود؟`, 'قیمت قطعی بدون مشخص شدن حجم، مدت، نوع فضا، نیاز به حمل، بسته بندی و فاصله تا محل تحویل قابل اعلام دقیق نیست.'],
-      [`آیا اجاره کانتینر یا کانکس برای ${local.name} امکان پذیر است؟`, 'در صورت تناسب با نوع بار و ظرفیت موجود، انبار کانتینری قابل بررسی است. عبارت اشتباه «اجازه کانتینر» هم معمولاً همان اجاره کانتینر را منظور می کند.'],
-      [`برای اسباب کشی از ${local.name} می توان انبار موقت گرفت؟`, 'بله، وقتی تاریخ تخلیه و تحویل هم زمان نیست، انبار موقت می تواند وسایل را تا آماده شدن مقصد بعدی منظم و قابل پیگیری نگه دارد.']
+      [`آیا امکان اجاره انبار کوتاه‌مدت در ${local.name} وجود دارد؟`, qShort],
+      [`برای وسایل منزل در ${local.name} چه متراژی مناسب است؟`, qSize],
+      [`آیا امکان حمل وسایل از ${local.name} تا انبار وجود دارد؟`, `هماهنگی حمل با توجه به ${local.access}، طبقه، آسانسور، محل توقف و حجم بار بررسی می‌شود. نشانی دقیق را پیش از اعزام خودرو تأیید کنید.`],
+      [`قیمت اجاره انبار در ${local.name} چگونه محاسبه می‌شود؟`, qPrice],
+      [`آیا اجاره کانتینر یا کانکس برای ${local.name} امکان‌پذیر است؟`, qContainer],
+      [`برای اسباب‌کشی از ${local.name} می‌توان انبار موقت گرفت؟`, `بله، وقتی تاریخ تخلیه و تحویل هم‌زمان نیست، انبار موقت می‌تواند وسایل را تا آماده شدن مقصد بعدی در ${local.city} منظم و قابل پیگیری نگه دارد.`]
     ];
   }
 
@@ -361,15 +426,15 @@ const finalCta = (page) => `<section class="final-cta" aria-labelledby="final-ct
     <div>
       <span class="eyebrow eyebrow-light">یک تماس تا برآورد اولیه</span>
       <h2 id="final-cta-title">برای ${escapeHtml(page.h1)} راهنمایی می‌خواهید؟</h2>
-      <p>${escapeHtml(getCtaCopy(page))} ۹ خط ثابت و همراه برای مشاوره و هماهنگی در دسترس است.</p>
+      <p>${escapeHtml(getCtaCopy(page))} ۱۰ خط ثابت و همراه برای مشاوره و هماهنگی در دسترس است.</p>
       <div class="final-cta-actions">
-        ${phoneSheetButton('نمایش همه شماره‌های تماس', 'btn btn-primary', 'باز کردن فهرست ۹ شماره تماس دپو سازگار')}
+        ${phoneSheetButton('نمایش همه شماره‌های تماس', 'btn btn-primary', 'باز کردن فهرست ۱۰ شماره تماس دپو سازگار')}
         ${whatsappButton('مشاوره واتساپ', 'btn btn-on-dark')}
         <a class="btn btn-on-dark" href="contact.html">مشاهده صفحه تماس</a>
       </div>
     </div>
     <div class="final-cta-signal" aria-label="مزیت تماس با دپو سازگار">
-      <strong>۹</strong>
+      <strong>۱۰</strong>
       <span>خط پاسخ‌گویی ثابت و همراه</span>
       <small>اگر یک خط مشغول بود، از پنل تماس شماره بعدی را انتخاب کنید.</small>
     </div>
@@ -438,63 +503,72 @@ const serviceRelatedLinks = (links) => {
 };
 
 const districtContent = (page, profile) => {
+  const h = slugHash(page.slug);
   const localLinks = districtLocalLinks(page.slug);
   const cityDirectory = profile.city === 'کرج' ? districtDirectory('کرج') : districtDirectory('تهران');
   const fallbackLinks = profile.city === 'کرج'
     ? [['ejare-anbar-karaj.html', 'راهنمای اجاره انبار کرج'], ...localDirectory('karaj').slice(0, 5)]
     : [['ejare-anbar-tehran.html', 'راهنمای اجاره انبار تهران'], ['ejare-anbar-shomal-tehran.html', 'شمال تهران'], ['ejare-anbar-gharb-tehran.html', 'غرب تهران'], ['ejare-anbar-shargh-tehran.html', 'شرق تهران'], ['ejare-anbar-markaz-tehran.html', 'مرکز تهران']];
   const publishedLocalLinks = localLinks.length ? localLinks : fallbackLinks;
+  const audienceVariants = [
+    `خانواده‌هایی که در ${profile.label} در حال اسباب‌کشی هستند، کسانی که خانه را بازسازی می‌کنند، مستأجرانی که فاصله میان دو قرارداد دارند، فروشگاه‌ها و کسب‌وکارهایی که موجودی سبک نگه می‌دارند و افرادی که جهیزیه، اسناد، تجهیزات یا وسایل فصلی دارند، بیشترین نیاز را ایجاد می‌کنند. در همه این حالت‌ها هدف، پیدا کردن فضایی است که به اندازه واقعی وسایل نزدیک باشد و هزینه حمل آن از خود اجاره بیشتر نشود.`,
+    `در ${profile.label} معمولاً متقاضیان میان تخلیه خانه و تحویل واحد بعدی، نوسازی ساختمان، جمع‌آوری بایگانی شرکت یا دپوی کالای سبک فروشگاهی به انبار نیاز پیدا می‌کنند. تفکیک درست وسایل حجیم و کارتن‌ها در محله‌هایی مانند ${profile.neighborhoods} کمک می‌کند بدون اجاره متراژ اضافه، نظم بار حفظ شود.`
+  ];
+  const accessVariants = [
+    `مسیرهای مهم ${profile.label} عبارت‌اند از ${profile.access}. با این حال مسیر کوتاه همیشه ارزان‌ترین مسیر نیست. ساعت حرکت، امکان توقف خودرو، طبقه مبدأ، آسانسور، محدودیت مجتمع و تعداد نیروی حمل روی هزینه نهایی اثر دارد. نشانی دقیق فضای پیشنهادی، زمان قابل مراجعه و شرایط ورود خودرو را پیش از رزرو نهایی بپرسید.`,
+    `برای انتقال بار از ${profile.label}، دسترسی به ${profile.access} برنامه‌ریزی حمل را ساده‌تر می‌کند؛ اما شلوغی معابر محلی، عرض کوچه، آسانسور باربر و ساعت مجاز توقف در ${profile.neighborhoods} نیز تعیین‌کننده‌اند. پیش از حرکت خودرو، ظرفیت شعبه و زمان تخلیه را تلفنی قطعی کنید.`
+  ];
   return `<section class="page-hero">
   <div class="container page-hero-grid">
     <div>
-      <span class="eyebrow">صفحه مادر محله های ${profile.label}</span>
+      <span class="eyebrow">صفحه مادر محله‌های ${profile.label}</span>
       <h1>${escapeHtml(page.h1)}</h1>
       <p class="lead">${escapeHtml(page.description)}</p>
       <div class="hero-actions">
-        ${phoneSheetButton('مشاوره منطقه ای', 'btn btn-primary', `نمایش همه شماره ها برای ${page.h1}`)}
-        <a class="btn btn-secondary" href="#district-guide">مشاهده محله ها</a>
+        ${phoneSheetButton('مشاوره منطقه‌ای', 'btn btn-primary', `نمایش همه شماره‌ها برای ${page.h1}`)}
+        <a class="btn btn-secondary" href="#district-guide">مشاهده محله‌ها</a>
       </div>
     </div>
-    ${figurePicture(profile.city === 'کرج' ? 'openContainer' : locationImageKey('ejare-anbar-shomal-tehran'), `راهنمای اجاره انبار برای ${profile.label}`, 'page-hero-image', `نمونه فضای نگهداری؛ گزینه مناسب ${profile.label} پس از بررسی مسیر و حجم وسایل انتخاب می شود.`, { figureClass: 'page-hero-figure' })}
+    ${figurePicture(districtHeroImageKey(page.slug, profile), `راهنمای اجاره انبار برای ${profile.label}`, 'page-hero-image', `نمونه فضای نگهداری؛ گزینه مناسب ${profile.label} پس از بررسی مسیر و حجم وسایل انتخاب می‌شود.`, { figureClass: 'page-hero-figure' })}
   </div>
 </section>
 <article id="district-guide" class="section article-shell">
   <div class="container content-reading">
-    <p class="article-intro">${profile.label} به دلیل ${profile.character} فقط با یک پیشنهاد عمومی پوشش داده نمی شود. متقاضی اجاره انبار در این محدوده باید هم حجم وسایل را بسنجد و هم مسیر حمل از محله مبدأ تا فضای پیشنهادی را بررسی کند. اگر هنوز در مرحله مقایسه شهری هستید، صفحه <a href="${profile.parentHref}">${profile.parentLabel}</a> نقطه شروع خوبی است.</p>
-    <p>محله های شاخص این محدوده شامل ${profile.neighborhoods} هستند. هرکدام بافت، عرض کوچه، امکان توقف و نوع بار رایج متفاوتی دارند. برای همین بهتر است پیش از تماس، وسایل را به سه گروه اثاثیه حجیم، کارتن و اقلام حساس تقسیم کنید. این کار کمک می کند بین انبار متراژی، انبار کانتینری و فضای دارای راهرو انتخاب دقیق تری داشته باشید.</p>
+    <p class="article-intro">${profile.label} به دلیل ${profile.character} فقط با یک پیشنهاد عمومی پوشش داده نمی‌شود. متقاضی اجاره انبار در این محدوده باید هم حجم وسایل را بسنجد و هم مسیر حمل از محله مبدأ تا فضای پیشنهادی را بررسی کند. اگر هنوز در مرحله مقایسه شهری هستید، صفحه <a href="${profile.parentHref}">${profile.parentLabel}</a> نقطه شروع خوبی است.</p>
+    <p>محله‌های شاخص ${profile.label} شامل ${profile.neighborhoods} هستند. هرکدام بافت، عرض کوچه، امکان توقف و نوع بار رایج متفاوتی دارند. برای همین بهتر است پیش از تماس، وسایل را به سه گروه اثاثیه حجیم، کارتن و اقلام حساس تقسیم کنید. این کار کمک می‌کند بین انبار متراژی، انبار کانتینری و فضای دارای راهرو انتخاب دقیق‌تری داشته باشید.</p>
 
     <h2>چه کسانی در ${profile.label} به اجاره انبار نیاز دارند؟</h2>
-    <p>خانواده هایی که در حال اسباب کشی هستند، کسانی که خانه را بازسازی می کنند، دانشجویان یا مستأجرانی که فاصله میان دو قرارداد دارند، فروشگاه ها و کسب وکارهایی که موجودی سبک نگه می دارند و افرادی که جهیزیه، اسناد، تجهیزات یا وسایل فصلی دارند، بیشترین نیاز را در این محدوده ایجاد می کنند. در همه این حالت ها هدف، پیدا کردن فضایی است که به اندازه واقعی وسایل نزدیک باشد و هزینه حمل آن از خود اجاره بیشتر نشود.</p>
+    <p>${audienceVariants[h % audienceVariants.length]}</p>
     ${detailsList([
-      'برای اثاثیه منزل، اقلام غیرقابل چیدن مانند یخچال، مبل و کمد را جدا اندازه بگیرید.',
+      'برای اثاثیه منزل، اقلام غیرقابل‌چیدن مانند یخچال، مبل و کمد را جدا اندازه بگیرید.',
       'برای دفتر یا فروشگاه، بایگانی و کالا را با کد و تاریخ ورود برچسب بزنید.',
-      'برای جهیزیه یا وسایل حساس، بسته بندی قابل تنفس و عکس وضعیت ظاهری را فراموش نکنید.',
-      'برای نگهداری کوتاه مدت، تاریخ تخلیه و تحویل مقصد را واقع بینانه اعلام کنید.',
-      'برای مراجعه دوره ای، راهروی دسترسی را از ابتدا در متراژ لحاظ کنید.'
+      'برای جهیزیه یا وسایل حساس، بسته‌بندی قابل تنفس و عکس وضعیت ظاهری را فراموش نکنید.',
+      'برای نگهداری کوتاه‌مدت، تاریخ تخلیه و تحویل مقصد را واقع‌بینانه اعلام کنید.',
+      'برای مراجعه دوره‌ای، راهروی دسترسی را از ابتدا در متراژ لحاظ کنید.'
     ])}
 
     <h2>دسترسی و برنامه حمل در ${profile.label}</h2>
-    <p>مسیرهای مهم این محدوده عبارت اند از ${profile.access}. با این حال مسیر کوتاه همیشه ارزان ترین مسیر نیست. ساعت حرکت، امکان توقف خودرو، طبقه مبدأ، آسانسور، محدودیت مجتمع و تعداد نیروی حمل روی هزینه نهایی اثر دارد. نشانی دقیق فضای پیشنهادی، زمان قابل مراجعه و شرایط ورود خودرو را پیش از رزرو نهایی بپرسید.</p>
-    <p>اگر چند محله از یک منطقه درگیر بارگیری هستند، ترتیب توقف ها را از قبل مشخص کنید. اقلام شکننده و حساس بهتر است دیرتر بارگیری و زودتر تخلیه شوند. برای بار اداری، فهرست تحویل را جدا از فاکتورهای مالی نگه دارید تا در زمان تخلیه، اختلافی درباره تعداد بسته ها یا وضعیت ظاهری به وجود نیاید.</p>
+    <p>${accessVariants[h % accessVariants.length]}</p>
+    <p>اگر چند محله از ${profile.label} درگیر بارگیری هستند، ترتیب توقف‌ها را از قبل مشخص کنید. اقلام شکننده و حساس بهتر است دیرتر بارگیری و زودتر تخلیه شوند. برای بار اداری، فهرست تحویل را جدا از فاکتورهای مالی نگه دارید تا در زمان تخلیه، اختلافی درباره تعداد بسته‌ها یا وضعیت ظاهری به وجود نیاید.</p>
     ${midCta(page, `بررسی گزینه مناسب برای ${profile.label}`)}
 
-    <h2>محله های مهم ${profile.label}</h2>
-    <p>محله های مهم این محدوده را در فهرست زیر می بینید. اگر محله شما در همین حوالی است، هنگام تماس نام دقیق مبدأ، حجم وسایل و مدت نگهداری را اعلام کنید تا مسیر حمل، متراژ مناسب و گزینه های نزدیک تر بررسی شوند.</p>
+    <h2>محله‌های مهم ${profile.label}</h2>
+    <p>محله‌های مهم ${profile.label} را در فهرست زیر می‌بینید. اگر محله شما در همین حوالی است، هنگام تماس نام دقیق مبدأ، حجم وسایل و مدت نگهداری را اعلام کنید تا مسیر حمل، متراژ مناسب و گزینه‌های نزدیک‌تر بررسی شوند.</p>
     ${directoryLinkList(publishedLocalLinks)}
 
     <h2>انتخاب متراژ و خدمات جانبی</h2>
-    <p>برای بار محدود، انبار ۶ متری یا ۱۰ متری می تواند گزینه اقتصادی باشد. برای جهیزیه، وسایل یک واحد کوچک یا بار اداری متوسط، ۱۲ متر و ۲۰ متر را با هم مقایسه کنید. اگر بار حجیم، طولانی مدت یا نیازمند فضای مستقل است، <a href="ejare-anbar-containeri-tehran.html">انبار کانتینری</a> و اندازه های ۱۰، ۲۰ یا ۴۰ فوت هم قابل بررسی است. بسته بندی، حمل و چیدمان باید جداگانه قیمت گذاری و در توافق نهایی روشن شود.</p>
+    <p>برای بار محدود در ${profile.label}، انبار ۶ متری یا ۱۰ متری می‌تواند گزینه اقتصادی باشد. برای جهیزیه، وسایل یک واحد کوچک یا بار اداری متوسط، ۱۲ متر و ۲۰ متر را با هم مقایسه کنید. اگر بار حجیم، طولانی‌مدت یا نیازمند فضای مستقل است، <a href="ejare-anbar-containeri-tehran.html">انبار کانتینری</a> و اندازه‌های ۱۰، ۲۰ یا ۴۰ فوت هم قابل بررسی است. بسته‌بندی، حمل و چیدمان باید جداگانه قیمت‌گذاری و در توافق نهایی روشن شود.</p>
     ${directoryLinkList(localSizesLinks())}
 
     <h2>قیمت اجاره انبار در ${profile.label} چقدر است؟</h2>
-    <p>قیمت قطعی بدون اطلاعات دقیق اعلام نمی شود. متراژ، مدت زمان اجاره، نوع فضای نگهداری، نیاز به حمل ونقل، نوع وسایل، خدمات بسته بندی و فاصله تا محل تحویل روی هزینه اثر دارند. برای دریافت عدد معتبر، تعداد اتاق ها، اقلام بزرگ، تعداد تقریبی کارتن ها، تاریخ شروع و محله مبدأ را آماده کنید.</p>
-    <p class="article-callout">${profile.cta} تصمیم درست زمانی گرفته می شود که اجاره ماهانه، هزینه حمل، امکان مراجعه و ریسک آسیب وسایل هم زمان بررسی شوند.</p>
+    <p>قیمت قطعی در ${profile.label} بدون اطلاعات دقیق اعلام نمی‌شود. متراژ، مدت زمان اجاره، نوع فضای نگهداری، نیاز به حمل‌ونقل، نوع وسایل، خدمات بسته‌بندی و فاصله تا محل تحویل روی هزینه اثر دارند. برای دریافت عدد معتبر، تعداد اتاق‌ها، اقلام بزرگ، تعداد تقریبی کارتن‌ها، تاریخ شروع و محله مبدأ را آماده کنید.</p>
+    <p class="article-callout">${profile.cta} تصمیم درست زمانی گرفته می‌شود که اجاره ماهانه، هزینه حمل، امکان مراجعه و ریسک آسیب وسایل هم‌زمان بررسی شوند.</p>
     ${relatedLinks([
       [profile.parentHref, profile.parentLabel],
       ['ejare-anbar-containeri-tehran.html', 'اجاره انبار کانتینری'],
       ['depo-lavazem-khaneh.html', 'دپو لوازم خانه'],
-      ['bastebandi-lavazem-anbar.html', 'بسته بندی وسایل'],
-      ['haml-o-naghl-anbar.html', 'حمل ونقل تا انبار'],
+      ['bastebandi-lavazem-anbar.html', 'بسته‌بندی وسایل'],
+      ['haml-o-naghl-anbar.html', 'حمل‌ونقل تا انبار'],
       ['contact.html', 'مشاوره و تماس']
     ])}
     <aside class="related-box" aria-labelledby="all-districts-title">
@@ -506,11 +580,45 @@ const districtContent = (page, profile) => {
 };
 
 const localContent = (page, profile) => {
-  const nearbyLinks = profile.nearby
+  const h = slugHash(page.slug);
+  const nearbyEntries = profile.nearby
     .map(localPageLinkByShortSlug)
-    .filter(Boolean)
+    .filter(Boolean);
+  const nearbyLinks = nearbyEntries
     .map(([href, label]) => [href, `اگر در ${label} هستید، صفحه اجاره انبار در ${label} را ببینید.`]);
+  const nearbyInline = nearbyEntries.slice(0, 2).map(([href, label]) => `<a href="${href}">${escapeHtml(label)}</a>`).join(' و ');
   const parentHref = pageHref(profile.regionSlug);
+
+  const audienceParagraphs = [
+    `خانواده‌هایی که در ${profile.name} در حال اسباب‌کشی هستند، کسانی که خانه را بازسازی می‌کنند، دانشجویان یا مستأجرها، فروشگاه‌ها و کسب‌وکارهای ${profile.regionLabel} و افرادی که جهیزیه، لوازم اضافه، اسناد، تجهیزات یا کالا دارند، مخاطب اصلی انبار موقت در این محله هستند. هر گروه چیدمان متفاوتی می‌خواهد: خانه برای اثاثیه، دفتر برای بایگانی و فروشگاه برای نظم کالا.`,
+    `در محدوده ${profile.name} و ${profile.regionLabel}، بیشترین تقاضا مربوط به جابه‌جایی میان دو قرارداد اجاره، تخلیه موقت برای نقاشی یا بازسازی، نگهداری جهیزیه پیش از چیدمان و دپوی اسناد یا موجودی سبک اداری است. تفکیک بسته‌های سنگین و حساس پیش از حمل، هم هزینه باربری و هم فضای مورد نیاز را کاهش می‌دهد.`,
+    `متقاضیان ${profile.name} معمولاً برای نگهداری موقت مبلمان، کارتن‌های اسباب‌کشی، لوازم فصلی، بایگانی شرکت یا کالای کم‌حجم فروشگاهی دنبال فضای امن و قابل کنترل هستند. با توجه به بافت ${profile.regionLabel}، انتخاب فضایی که هم متراژ واقعی بار را پوشش دهد و هم دسترسی ساده‌ای داشته باشد اهمیت زیادی دارد.`,
+    `اگر در ${profile.name} زندگی یا کار می‌کنید و بین تخلیه محل قبلی تا آماده شدن مقصد بعدی فاصله افتاده است، اجاره انبار موقت مانع آسیب‌دیدن وسایل در پارکینگ یا جابه‌جایی چندباره می‌شود. همچنین برای دفاتر و فروشگاه‌های ${profile.regionLabel}، دپوی اقلام غیرضروری فضای کار روزمره را آزاد نگه می‌دارد.`
+  ];
+
+  const servicesParagraphs = [
+    `خدمات قابل بررسی برای ${profile.name} شامل اجاره انبار وسایل منزل، اجاره کوتاه‌مدت و بلندمدت، انبار کانتینری، بررسی نیاز به کانکس، بسته‌بندی وسایل، هماهنگی حمل‌ونقل تا انبار و مشاوره انتخاب متراژ مناسب است. حمل، بسته‌بندی یا چیدمان را پیش‌فرض قرارداد انبار ندانید و هزینه و مسئولیت آن را جداگانه مکتوب کنید.`,
+    `ساکنان و کسب‌وکارهای ${profile.name} می‌توانند متناسب با جنس بار از انبارهای اتاقی متراژی، انبار کانتینری مستقل و خدمات تکمیلی مانند بسته‌بندی ضربه‌گیر، باربری تا شعبه و چیدمان زون‌بندی‌شده استفاده کنند. دامنه دقیق هر خدمت جانبی و نرخ آن پیش از حرکت خودرو در ${profile.city} شفاف اعلام می‌شود.`,
+    `در مشاوره اجاره انبار برای ${profile.name}، علاوه بر فضای نگهداری، امکان بررسی دوره کوتاه‌مدت یا بلندمدت، بسته‌بندی اصولی کارتن‌ها، هماهنگی وانت یا خاور از ${profile.access} و راهنمای چیدمان نیز وجود دارد. همه شروط کلیدی قرارداد، ساعات مراجعه و فهرست محدودیت‌ها پیش از رزرو مشخص می‌گردند.`
+  ];
+
+  const containerParagraphs = [
+    `اگر وسایل حجیم، کالای خشک یا بار یکپارچه دارید، اجاره کانتینر در ${profile.name} می‌تواند جایگزین مناسبی برای انبار متراژی باشد؛ به‌ویژه وقتی فضای مستقل، چیدمان یکجا یا قرارداد طولانی‌تر لازم است. کانکس بیشتر برای نیازهای پروژه‌ای و موقت مطرح می‌شود و باید از نظر کاربری، مسیر حمل، محل استقرار و شرایط واقعی موجود جداگانه بررسی شود.`,
+    `برای بارهای خانوادگی پرحجم یا موجودی تجاری در ${profile.name}، انبار کانتینری یک فضای فلزی دربسته و مجزا فراهم می‌کند که کل وسایل در یک محفظه منظم قرار می‌گیرند. در مقابل، اگر تنها به دنبال کانکس کارگاهی هستید، کاربری موقت آن با نگهداری بلندمدت اثاثیه منزل تفاوت دارد و هنگام تماس در ${profile.regionLabel} بررسی می‌شود.`,
+    `تفاوت مهم میان انبار متراژی، کانتینر و کانکس در ${profile.name} به نوع بار، دفعات مراجعه و مدت قرارداد برمی‌گردد. کانتینر ۱۰ تا ۴۰ فوت برای دپوی یکپارچه اثاثیه یا کالای مجاز مناسب‌تر است، در حالی که انبار اتاقی برای چند کارتن محدود و مراجعه‌های مکرر انعطاف بیشتری می‌دهد.`
+  ];
+
+  const pricingParagraphs = [
+    `قیمت قطعی در ${profile.name} بدون اطلاعات دقیق قابل اعلام نیست. هزینه به متراژ انبار، مدت زمان اجاره، نوع فضای نگهداری، نیاز به حمل‌ونقل، نوع وسایل، خدمات بسته‌بندی و فاصله تا محل تحویل بستگی دارد. گاهی فضای کمی بزرگ‌تر، به دلیل حذف سفر دوم یا کاهش آسیب وسایل، از گزینه فشرده و ظاهراً ارزان منطقی‌تر است.`,
+    `عوامل تعیین‌کننده نرخ اجاره انبار برای کاربران ${profile.name} عبارت‌اند از ابعاد فضای انتخابی، مدت قرارداد کوتاه‌مدت یا بلندمدت، متراژی یا کانتینری بودن فضا و خدمات جانبی مانند بسته‌بندی و حمل از ${profile.regionLabel}. اعلام دقیق فهرست اقلام بزرگ کمک می‌کند از ابتدا عدد واقعی‌تری دریافت کنید.`,
+    `هزینه نهایی نگهداری وسایل از ${profile.name} تنها به اجاره ماهانه محدود نمی‌شود؛ هزینه حمل از مسیر ${profile.access}، کارگر بارگیری، کارتن و تعداد مراجعه‌های بعدی هم روی جمع کل اثر دارد. به همین دلیل مقایسه دو اندازه نزدیک با برآورد کامل مسیر، تصمیم اقتصادی‌تری می‌سازد.`
+  ];
+
+  const sizeParagraphs = [
+    `متراژ مناسب در ${profile.name} از نام محله مشخص نمی‌شود؛ از شکل وسایل و برنامه مراجعه مشخص می‌شود. برای چند کارتن و وسایل فصلی، فضای کوچک‌تر کافی است. برای جهیزیه یا واحد کوچک، ۱۰ یا ۱۲ متر را بررسی کنید. برای اثاثیه کامل‌تر، ۲۰ متر یا کانتینر ۲۰ فوت را مقایسه کنید.`,
+    `انتخاب اندازه برای ساکنان ${profile.name} به ابعاد اقلام غیرقابل‌چیدن مثل یخچال، مبلمان و کمد بستگی دارد. اگر وسایل در حد چند کارتن و لوازم دانشجویی است انبار ۶ یا ۱۰ متری کفایت می‌کند، اما برای اثاثیه خانه کامل یا کالای شرکتی در ${profile.regionLabel}، ۱۲ متر، ۲۰ متر یا کانتینر ۲۰ فوت مناسب‌تر است.`
+  ];
+
   return `<section class="page-hero">
   <div class="container page-hero-grid">
     <div>
@@ -518,60 +626,60 @@ const localContent = (page, profile) => {
       <h1>${escapeHtml(page.h1)}</h1>
       <p class="lead">${escapeHtml(page.description)}</p>
       <div class="hero-actions">
-        ${phoneSheetButton('تماس فوری برای قیمت', 'btn btn-primary', `نمایش شماره ها برای ${page.h1}`)}
+        ${phoneSheetButton('تماس فوری برای قیمت', 'btn btn-primary', `نمایش شماره‌ها برای ${page.h1}`)}
         <a class="btn btn-secondary" href="#local-guide">راهنمای محله</a>
       </div>
     </div>
-    ${figurePicture(profile.cityKey === 'karaj' ? 'openContainer' : locationImageKey('ejare-anbar-shomal-tehran'), `فضای نگهداری وسایل برای ${profile.name}`, 'page-hero-image', `نمونه فضای دپو؛ گزینه مناسب کاربران ${profile.name} بعد از بررسی حجم و مسیر تأیید می شود.`, { figureClass: 'page-hero-figure' })}
+    ${figurePicture(localHeroImageKey(page.slug, profile), `فضای نگهداری وسایل برای ${profile.name}`, 'page-hero-image', `نمونه فضای دپو؛ گزینه مناسب کاربران ${profile.name} بعد از بررسی حجم و مسیر تأیید می‌شود.`, { figureClass: 'page-hero-figure' })}
   </div>
 </section>
 <article id="local-guide" class="section article-shell">
   <div class="container content-reading">
-    <p class="article-intro">اجاره انبار در ${profile.name} برای ${profile.audience} زمانی مفید است که فضای خانه، دفتر یا فروشگاه موقتاً پاسخگوی حجم وسایل نیست. این صفحه کمک می کند مسیر حمل، متراژ، نوع وسایل و گزینه های متراژی یا کانتینری را واقع بینانه تر بسنجید. برای جایگاه منطقه ای، صفحه <a href="${parentHref}">${profile.regionLabel}</a> را هم ببینید.</p>
-    <p>${profile.example} پیش از تماس، وسایل را به گروه های اثاثیه حجیم، کارتن های قابل چیدن، اقلام حساس و وسایل مورد نیاز در طول قرارداد تقسیم کنید تا مشاوره متراژ از حدس دور شود.</p>
+    <p class="article-intro">اجاره انبار در ${profile.name} برای ${profile.audience} زمانی مفید است که فضای خانه، دفتر یا فروشگاه موقتاً پاسخگوی حجم وسایل نیست. این صفحه کمک می‌کند مسیر حمل، متراژ، نوع وسایل و گزینه‌های متراژی یا کانتینری را واقع‌بینانه‌تر بسنجید. برای جایگاه منطقه‌ای، صفحه <a href="${parentHref}">${profile.regionLabel}</a> را هم ببینید.</p>
+    <p>${profile.example} پیش از تماس، وسایل را به گروه‌های اثاثیه حجیم، کارتن‌های قابل‌چیدن، اقلام حساس و وسایل مورد نیاز در طول قرارداد تقسیم کنید تا مشاوره متراژ برای ${profile.name} از حدس دور شود.</p>
 
     <h2>چه کسانی در ${profile.name} به اجاره انبار نیاز دارند؟</h2>
-    <p>خانواده هایی که در حال اسباب کشی هستند، کسانی که خانه را بازسازی می کنند، دانشجویان یا مستأجرها، فروشگاه ها و کسب وکارها و افرادی که جهیزیه، لوازم اضافه، اسناد، تجهیزات یا کالا دارند، معمولاً مخاطب اصلی انبار موقت در ${profile.name} هستند. هر گروه چیدمان متفاوتی می خواهد: خانه برای اثاثیه، دفتر برای بایگانی و فروشگاه برای نظم کالا.</p>
+    <p>${audienceParagraphs[h % audienceParagraphs.length]}</p>
     ${detailsList([
-      'برای اسباب کشی، تاریخ تخلیه و تحویل مقصد را جداگانه اعلام کنید.',
+      `برای اسباب‌کشی در ${profile.name}، تاریخ تخلیه و تحویل مقصد را جداگانه اعلام کنید.`,
       'برای بازسازی، وسایل حساس به گردوخاک و ضربه را زودتر خارج کنید.',
-      'برای دانشجو یا مستأجر، کارتن کوچک و برچسب دار حمل را ساده تر می کند.',
+      'برای دانشجو یا مستأجر، کارتن کوچک و برچسب‌دار حمل را ساده‌تر می‌کند.',
       'برای فروشگاه، کالاهای پرفروش باید نزدیک مسیر دسترسی باقی بمانند.',
-      'برای جهیزیه، عکس، فهرست و بسته بندی تمیز ارزش بیشتری از فشرده چیدن دارد.'
+      'برای جهیزیه، عکس، فهرست و بسته‌بندی تمیز ارزش بیشتری از فشرده چیدن دارد.'
     ])}
 
     <h2>خدمات قابل ارائه برای ${profile.name}</h2>
-    <p>خدمات قابل بررسی شامل اجاره انبار وسایل منزل، اجاره کوتاه مدت و بلندمدت، انبار کانتینری، بررسی نیاز به کانکس، بسته بندی وسایل، هماهنگی حمل ونقل تا انبار و مشاوره انتخاب متراژ مناسب است. حمل، بسته بندی یا چیدمان را پیش فرض قرارداد انبار ندانید و هزینه و مسئولیت آن را جداگانه مکتوب کنید.</p>
-    <p>اگر حجم بار کم است، <a href="ejare-anbar-6-metri.html">انبار ۶ متری</a> یا <a href="ejare-anbar-10-metri.html">انبار ۱۰ متری</a> می تواند کافی باشد. برای بار بیشتر، <a href="ejare-anbar-12-metri.html">۱۲ متر</a>، <a href="ejare-anbar-20-metri.html">۲۰ متر</a> یا صفحه <a href="ejare-anbar-containeri-tehran.html">اجاره انبار کانتینری</a> را مقایسه کنید.</p>
+    <p>${servicesParagraphs[h % servicesParagraphs.length]}</p>
+    <p>اگر حجم بار در ${profile.name} کم است، <a href="ejare-anbar-6-metri.html">انبار ۶ متری</a> یا <a href="ejare-anbar-10-metri.html">انبار ۱۰ متری</a> می‌تواند کافی باشد. برای بار بیشتر، <a href="ejare-anbar-12-metri.html">۱۲ متر</a>، <a href="ejare-anbar-20-metri.html">۲۰ متر</a> یا صفحه <a href="ejare-anbar-containeri-tehran.html">اجاره انبار کانتینری</a> را مقایسه کنید.</p>
 
     <h2>اجاره کانتینر و کانکس در ${profile.name}</h2>
-    <p>اگر وسایل حجیم، کالای خشک یا بار یکپارچه دارید، اجاره کانتینر در ${profile.name} می تواند جایگزین مناسبی برای انبار متراژی باشد؛ به ویژه وقتی فضای مستقل، چیدمان یکجا یا قرارداد طولانی تر لازم است. کانکس بیشتر برای نیازهای پروژه ای و موقت مطرح می شود و باید از نظر کاربری، مسیر حمل، محل استقرار و شرایط واقعی موجود جداگانه بررسی شود.</p>
+    <p>${containerParagraphs[h % containerParagraphs.length]}</p>
 
     <h2>مزایای اجاره انبار برای ساکنان ${profile.name}</h2>
-    <p>مزیت اصلی، آزاد شدن فضای خانه یا محل کار بدون تصمیم عجولانه درباره فروش یا دور ریختن وسایل است. فضای امن، انتخاب متراژ مختلف، دسترسی از مسیرهای اصلی و مشاوره قبل از رزرو برای اسباب کشی، بازسازی، مهاجرت یا کمبود فضا مهم است. ${profile.tip}</p>
-    <p>برای مسیر حمل می توان ${profile.access} را در نظر گرفت، اما طبقه مبدأ، آسانسور، محل توقف، ساعت مجاز ورود خودرو و فاصله واقعی تا فضای پیشنهادی هم روی هزینه اثر می گذارند.</p>
+    <p>مزیت اصلی در ${profile.name}، آزاد شدن فضای خانه یا محل کار بدون تصمیم عجولانه درباره فروش یا دور ریختن وسایل است. فضای امن، انتخاب متراژ مختلف، دسترسی از مسیرهای اصلی و مشاوره قبل از رزرو برای اسباب‌کشی، بازسازی، مهاجرت یا کمبود فضا مهم است. ${profile.tip}</p>
+    <p>برای مسیر حمل از ${profile.name} می‌توان ${profile.access} را در نظر گرفت، اما طبقه مبدأ، آسانسور، محل توقف، ساعت مجاز ورود خودرو و فاصله واقعی تا فضای پیشنهادی هم روی هزینه اثر می‌گذارند.${nearbyInline ? ` در صورت هم‌مسیر بودن، شرایط محله‌های همجوار مانند ${nearbyInline} نیز قابل مقایسه است.` : ''}</p>
     ${midCta(page, `مشاوره رایگان اجاره انبار در ${profile.name}`)}
 
     <h2>قیمت اجاره انبار در ${profile.name} چقدر است؟</h2>
-    <p>قیمت قطعی بدون اطلاعات دقیق قابل اعلام نیست. هزینه به متراژ انبار، مدت زمان اجاره، نوع فضای نگهداری، نیاز به حمل ونقل، نوع وسایل، خدمات بسته بندی و فاصله تا محل تحویل بستگی دارد. گاهی فضای کمی بزرگ تر، به دلیل حذف سفر دوم یا کاهش آسیب وسایل، از گزینه فشرده و ظاهراً ارزان منطقی تر است.</p>
-    <p>برای دریافت قیمت دقیق اجاره انبار در ${profile.name} تماس بگیرید و تعداد اتاق ها، اقلام بزرگ، تعداد کارتن ها، مدت نگهداری و تاریخ شروع را اعلام کنید.</p>
+    <p>${pricingParagraphs[h % pricingParagraphs.length]}</p>
+    <p>برای دریافت قیمت دقیق اجاره انبار در ${profile.name} تماس بگیرید و تعداد اتاق‌ها، اقلام بزرگ، تعداد کارتن‌ها، مدت نگهداری و تاریخ شروع را اعلام کنید.</p>
 
     <h2>چه متراژی برای وسایل شما مناسب است؟</h2>
-    <p>متراژ مناسب از نام محله مشخص نمی شود؛ از شکل وسایل و برنامه مراجعه مشخص می شود. برای چند کارتن و وسایل فصلی، فضای کوچک تر کافی است. برای جهیزیه یا واحد کوچک، ۱۰ یا ۱۲ متر را بررسی کنید. برای اثاثیه کامل تر، ۲۰ متر یا کانتینر ۲۰ فوت را مقایسه کنید.</p>
+    <p>${sizeParagraphs[h % sizeParagraphs.length]}</p>
     ${directoryLinkList(localSizesLinks())}
 
-    <h2>محله های نزدیک به ${profile.name}</h2>
-    <p>کاربران معمولاً فقط نام یک محله را جست وجو می کنند، اما مسیر واقعی حمل ممکن است از محله های اطراف هم تأثیر بگیرد. اگر در محدوده نزدیک هستید، صفحات زیر می توانند برای مقایسه مسیر، نیاز و متراژ مفید باشند.</p>
+    <h2>محله‌های نزدیک به ${profile.name}</h2>
+    <p>کاربران در ${profile.regionLabel} معمولاً فقط نام یک محله را جست‌وجو می‌کنند، اما مسیر واقعی حمل ممکن است از محله‌های اطراف هم تأثیر بگیرد. اگر در محدوده نزدیک هستید، صفحات زیر می‌توانند برای مقایسه مسیر، نیاز و متراژ مفید باشند.</p>
     ${directoryLinkList(nearbyLinks.length ? nearbyLinks : [[parentHref, `مشاهده صفحه ${profile.regionLabel}`]])}
-    <p class="article-callout">برای مشاوره رایگان اجاره انبار در ${profile.name} همین حالا تماس بگیرید. محله مبدأ، حجم تقریبی، زمان شروع و نیاز به بسته بندی یا حمل را دقیق اعلام کنید.</p>
+    <p class="article-callout">برای مشاوره رایگان اجاره انبار در ${profile.name} همین حالا تماس بگیرید. محله مبدأ، حجم تقریبی، زمان شروع و نیاز به بسته‌بندی یا حمل را دقیق اعلام کنید.</p>
     ${relatedLinks([
       [parentHref, `صفحه مادر ${profile.regionLabel}`],
       [profile.cityKey === 'karaj' ? 'ejare-anbar-karaj.html' : 'ejare-anbar-tehran.html', `اجاره انبار در ${profile.city}`],
       ['gheymat-ejare-anbar-tehran.html', 'قیمت اجاره انبار'],
       ['rahnamay-entekhab-metraje-anbar.html', 'راهنمای انتخاب متراژ'],
       ['depo-lavazem-khaneh.html', 'دپو لوازم خانه'],
-      ['bastebandi-lavazem-anbar.html', 'بسته بندی وسایل'],
-      ['haml-o-naghl-anbar.html', 'حمل ونقل تا انبار'],
+      ['bastebandi-lavazem-anbar.html', 'بسته‌بندی وسایل'],
+      ['haml-o-naghl-anbar.html', 'حمل‌ونقل تا انبار'],
       ['contact.html', 'تماس و مشاوره']
     ])}
   </div>
@@ -677,7 +785,39 @@ const sizeContent = (page, profile) => `<section class="page-hero">
   </div>
 </article>`;
 
-const serviceContent = (page, profile) => `<section class="page-hero">
+const serviceContent = (page, profile) => {
+  const h = slugHash(page.slug);
+  const initialCallVariants = [
+    `در تماس اولیه برای ${profile.label}، تعداد اتاق‌ها یا گروه‌های کالا، اقلام بزرگ، تعداد تقریبی کارتن، محله مبدأ، تاریخ شروع و مدت نگهداری مطرح می‌شود. این اطلاعات برای برآورد اولیه کافی است، اما تصمیم نهایی پس از مقایسه ابعاد مفید و مشاهده شرایط گزینه موجود قابل اتکاتر خواهد بود.`,
+    `پیش از رزرو ${profile.label} بهتر است فهرست اقلام حجیم، تعداد کارتن‌ها، مبدأ بارگیری و بازه زمانی نگهداری را مشخص کنید تا برآورد تلفنی به نیاز واقعی نزدیک باشد و پیش از انتقال وسایل بتوانید ابعاد گزینه موجود را بررسی کنید.`,
+    `برای اینکه پیشنهاد ${profile.label} دقیق‌تر باشد، در گفت‌وگوی نخست نوع وسایل، نیاز به دسترسی دوره‌ای، تاریخ تخلیه و محدوده سکونت را اعلام کنید. سپس دو فضای نزدیک با هم مقایسه می‌شوند تا ظرفیت اضافی یا کمبود جا ایجاد نشود.`
+  ];
+  const sideServiceVariants = [
+    `اگر برای ${profile.label} بسته‌بندی یا حمل نیز لازم است، دامنه آن را جداگانه بپرسید. تعداد نیروی حمل، نوع خودرو، طبقه مبدأ، آسانسور و امکان توقف روی قیمت اثر می‌گذارد. خدمات جانبی را پیش‌فرض ندانید؛ هزینه، زمان و مسئولیت مجری باید برای سفارش شما تأیید و ثبت شود.`,
+    `در هماهنگی ${profile.label}، خدمات جانبی مانند کارتن‌گذاری، ضربه‌گیر و باربری بسته به طبقه، آسانسور، مسیر و نوع خودرو قیمت‌گذاری جداگانه دارند. تمام هزینه‌های جانبی و مسئولیت حمل باید پیش از اعزام نیرو به‌صورت شفاف تأیید شوند.`,
+    `بسته‌بندی تخصصی و حمل بار برای ${profile.label} به‌صورت جداگانه قابل بررسی است. هنگام استعلام، وضعیت آسانسور باربر، تعداد پله و امکان توقف خودرو در مبدأ را بگویید تا برآورد نهایی بدون هزینه پنهان و متناسب با سفارش ثبت شود.`
+  ];
+  const restrictionVariants = [
+    `برآورد خوب در ${profile.label} همچنین از حمل اقلام نامناسب جلوگیری می‌کند. مواد قابل اشتعال، فاسدشدنی، غیرقانونی، موجودات زنده و کالاهای دارای نیاز تخصصی نباید بدون تأیید وارد شوند. پول نقد، مدارک هویتی و اشیای بسیار ارزشمند نیز بهتر است در محل تخصصی خود نگهداری شوند.`,
+    `برای حفظ ایمنی محموله در ${profile.label}، ورود مواد آتش‌زا، شیمیایی خطرناک، خوراکی فاسدشدنی و اقلام غیرمجاز ممنوع است. همچنین اسناد هویتی حیاتی، وجه نقد و اشیای قیمتی را در فضای دپوی عمومی قرار ندهید و فهرست محدودیت‌ها را پیش از بارگیری دریافت کنید.`,
+    `رعایت ضوابط کالاهای مجاز بخش مهمی از ${profile.label} است؛ کالاهای فاسدشدنی، خطرناک یا نیازمند تجهیزات برودتی تخصصی بدون تأیید کتبی پذیرفته نمی‌شوند. شفاف بودن فهرست وسایل در همان تماس نخست از برگشت خوردن بار در روز تحویل جلوگیری می‌کند.`
+  ];
+  const compareVariants = [
+    `برای مقایسه واقعی در ${profile.label}، دو سناریو بنویسید: فضای کوچک‌تر با چیدمان فشرده و فضای کمی بزرگ‌تر با مسیر دسترسی. سپس اجاره کل دوره، احتمال سفر دوم باربری و زمانی را که برای پیدا کردن یا تحویل گرفتن وسایل صرف می‌شود کنار هم بگذارید. این محاسبه ساده معمولاً از تصمیم صرفاً قیمت‌محور نتیجه بهتری می‌دهد.`,
+    `هنگام ارزیابی گزینه‌های ${profile.label}، تنها اجاره ماهانه را معیار قرار ندهید. فضای بیش از حد فشرده می‌تواند به آسیب وسایل یا نیاز به جابه‌جایی مکرر منجر شود؛ در مقابل، انتخاب متراژ متناسب با برنامه مراجعه هزینه کل قرارداد را منطقی‌تر نگه می‌دارد.`,
+    `برای تصمیم اقتصادی در ${profile.label}، هزینه نگهداری کل دوره را همراه با هزینه حمل، بسته‌بندی و دسترسی بسنجید. اگر در طول قرارداد به بخشی از کارتن‌ها نیاز دارید، لحاظ کردن یک راهروی باریک از ابتدا از دوباره‌کاری و بازچینی پرهزینه جلوگیری می‌کند.`
+  ];
+  const prepVariants = [
+    `برای آماده‌سازی ${profile.label}، لوازم برقی را تمیز و خشک کنید، آب دستگاه‌ها را تخلیه کنید و کابل هر وسیله را برچسب بزنید. قطعات مبلمان را در صورت امکان باز کنید و پیچ‌ها را در کیسه‌ای متصل به همان قطعه قرار دهید. کارتن‌ها باید سالم، هم‌اندازه و دارای برچسب اتاق، محتوا و شماره باشند.`,
+    `پیش از انتقال وسایل برای ${profile.label}، بدنه لوازم برقی را کاملاً خشک کرده، قطعات قابل جدا شدن تخت و میز را باز کنید و یراق‌آلات هر بخش را روی همان قطعه ببندید. استفاده از کارتن‌های هم‌سایز و برچسب‌گذاری دقیق، چیدمان و تحویل بعدی را بسیار ساده‌تر می‌کند.`,
+    `نظم در ${profile.label} از مبدأ شروع می‌شود: ظروف و کتاب‌ها را در جعبه‌های کوچک‌تر بچینید، برای مبلمان پوشش قابل تنفس بگذارید و هر کارتن را با نام گروه کالا و شماره ردیف کدگذاری کنید تا در انبار بدون جابه‌جایی کل بار پیدا شود.`
+  ];
+  const contractVariants = [
+    `قیمت نهایی در ${profile.label} باید اندازه و مشخصات فضا، مدت، شیوه تمدید، هزینه‌های جانبی و شرایط تسویه را پوشش دهد. اگر تخفیف بلندمدت مطرح است، سناریوی تخلیه زودتر یا تمدید را نیز بخوانید. قرارداد خوب فقط مبلغ را ثبت نمی‌کند؛ انتظار هر دو طرف را در طول نگهداری روشن می‌سازد.`,
+    `پیش از امضای توافق‌نامه ${profile.label}، جزئیات مشخصات واحد یا کانتینر، مبلغ ماهانه، ودیعه احتمالی، نحوه تمدید، ساعات مراجعه و شرایط فسخ زودهنگام را مکتوب کنید. شفافیت در بندهای مالی و تحویل، هرگونه اختلاف احتمالی در پایان دوره را به حداقل می‌رساند.`,
+    `در قرارداد ${profile.label}، تمامی تعهدات مالی و اجرایی اعم از ابعاد دقیق فضا، تاریخ شروع، شرایط تمدید خودکار یا دستی، هزینه‌های جانبی و شیوه تسویه نهایی باید صریح ثبت شوند تا مبنای قابل استنادی برای هر دو طرف وجود داشته باشد.`
+  ];
+  return `<section class="page-hero">
   <div class="container page-hero-grid">
     <div>
       <span class="eyebrow">خدمت تخصصی دپو سازگار</span>
@@ -694,22 +834,22 @@ const serviceContent = (page, profile) => `<section class="page-hero">
 <article id="guide" class="section article-shell">
   <div class="container content-reading">
     <p class="article-intro">${profile.label} برای ${profile.audience} کاربرد دارد. محور این خدمت ${profile.promise} است. انتخاب عجولانه فقط بر اساس قیمت ماهانه ممکن است به کمبود فضا، سفر حمل اضافه یا پرداخت هزینه برای ظرفیت خالی منجر شود؛ بنابراین فرایند باید از شناخت بار آغاز شود. برای مقایسه بیشتر، ${profile.links.slice(0, 3).map(([href, label]) => `<a href="${href}">${label}</a>`).join('، ')} را ببینید.</p>
-    <p>در تماس اولیه، تعداد اتاق‌ها یا گروه‌های کالا، اقلام بزرگ، تعداد تقریبی کارتن، محله مبدأ، تاریخ شروع و مدت نگهداری مطرح می‌شود. این اطلاعات برای برآورد اولیه کافی است، اما تصمیم نهایی پس از مقایسه ابعاد مفید و مشاهده شرایط گزینه موجود قابل اتکاتر خواهد بود.</p>
+    <p>${initialCallVariants[h % initialCallVariants.length]}</p>
 
     <h2>${profile.label} دقیقاً شامل چه مراحلی است؟</h2>
     <p>${profile.process}. هر مرحله یک تصمیم مشخص دارد: آیا فضا کافی است، آیا مسیر حمل عملی است، آیا ویژگی‌های محیط با جنس بار سازگارند و آیا مفاد قرارداد روشن‌اند. تا زمانی که این پرسش‌ها پاسخ نگرفته‌اند، رزرو یا اعزام بار ریسک دوباره‌کاری دارد.</p>
-    <p>اگر بسته‌بندی یا حمل نیز لازم است، دامنه آن را جداگانه بپرسید. تعداد نیروی حمل، نوع خودرو، طبقه مبدأ، آسانسور و امکان توقف روی قیمت اثر می‌گذارد. خدمات جانبی را پیش‌فرض ندانید؛ هزینه، زمان و مسئولیت مجری باید برای سفارش شما تأیید و ثبت شود.</p>
+    <p>${sideServiceVariants[(h + 1) % sideServiceVariants.length]}</p>
 
     <h2>مزایای یک انتخاب حساب‌شده</h2>
     <p>${profile.benefits}. فضای درست باید با شیوه استفاده هماهنگ باشد. برای تحویل یک‌باره می‌توان چیدمان متراکم‌تری داشت، ولی برای دسترسی دوره‌ای به اسناد یا کالا باید راهرو و کدگذاری در نظر گرفت. این تفاوت ساده می‌تواند اندازه مناسب را یک پله تغییر دهد.</p>
-    <p>برآورد خوب همچنین از حمل اقلام نامناسب جلوگیری می‌کند. مواد قابل اشتعال، فاسدشدنی، غیرقانونی، موجودات زنده و کالاهای دارای نیاز تخصصی نباید بدون تأیید وارد شوند. پول نقد، مدارک هویتی و اشیای بسیار ارزشمند نیز بهتر است در محل تخصصی خود نگهداری شوند.</p>
-    <p>برای مقایسه واقعی، دو سناریو بنویسید: فضای کوچک‌تر با چیدمان فشرده و فضای کمی بزرگ‌تر با مسیر دسترسی. سپس اجاره کل دوره، احتمال سفر دوم باربری و زمانی را که برای پیدا کردن یا تحویل گرفتن وسایل صرف می‌شود کنار هم بگذارید. این محاسبه ساده معمولاً از تصمیم صرفاً قیمت‌محور نتیجه بهتری می‌دهد.</p>
+    <p>${restrictionVariants[(h + 2) % restrictionVariants.length]}</p>
+    <p>${compareVariants[h % compareVariants.length]}</p>
     ${midCta(page, `استعلام شرایط ${profile.label}`)}
 
     <h2>بسته‌بندی و چیدمان حرفه‌ای</h2>
-    <p>لوازم برقی را تمیز و خشک کنید، آب دستگاه‌ها را تخلیه کنید و کابل هر وسیله را برچسب بزنید. قطعات مبلمان را در صورت امکان باز کنید و پیچ‌ها را در کیسه‌ای متصل به همان قطعه قرار دهید. کارتن‌ها باید سالم، هم‌اندازه و دارای برچسب اتاق، محتوا و شماره باشند.</p>
+    <p>${prepVariants[(h + 1) % prepVariants.length]}</p>
     ${detailsList([
-      'فهرست موجودی و عکس وضعیت ظاهری اقلام مهم را پیش از خروج ثبت کنید.',
+      `فهرست موجودی و عکس وضعیت ظاهری اقلام مهم در ${profile.label} را پیش از خروج ثبت کنید.`,
       'کارتن سنگین را پایین و جعبه شکننده را بدون فشار در طبقات بالا بگذارید.',
       'وسایل را مستقیم به دیواره نچسبانید و فاصله مناسب برای بررسی باقی بگذارید.',
       'اقلام مورد نیاز در طول قرارداد را نزدیک مسیر دسترسی قرار دهید.',
@@ -718,20 +858,50 @@ const serviceContent = (page, profile) => `<section class="page-hero">
 
     <h2>بازدید، شفافیت و مفاد قرارداد</h2>
     <p>${profile.cautions}. عنوان‌هایی مانند «امن» یا «عایق» باید به ویژگی قابل مشاهده و شرط مکتوب تبدیل شوند. درباره نحوه قفل، کنترل ورود، ساعات مراجعه، اعلام حادثه و رویه تحویل پرسش کنید و پاسخ‌های اثرگذار را در متن قرارداد بیاورید.</p>
-    <p>قیمت نهایی باید اندازه و مشخصات فضا، مدت، شیوه تمدید، هزینه‌های جانبی و شرایط تسویه را پوشش دهد. اگر تخفیف بلندمدت مطرح است، سناریوی تخلیه زودتر یا تمدید را نیز بخوانید. قرارداد خوب فقط مبلغ را ثبت نمی‌کند؛ انتظار هر دو طرف را در طول نگهداری روشن می‌سازد.</p>
+    <p>${contractVariants[(h + 2) % contractVariants.length]}</p>
     <p class="article-callout">${profile.cta} این چند داده، مشاوره را کوتاه‌تر و پیشنهاد را به نیاز واقعی نزدیک‌تر می‌کند.</p>
     ${relatedLinks(serviceRelatedLinks(profile.links))}
   </div>
 </article>`;
+};
 
-const infoPageContent = (page, profile) => `<section class="page-hero">
+const infoPageContent = (page, profile) => {
+  const isContact = page.slug === 'contact';
+  const prepParagraphs = isContact
+    ? [
+      'پیش از برقراری تماس تلفنی با دپو سازگار، فهرست اقلام حجیم (یخچال، مبلمان، تخت و کمد)، تعداد تقریبی کارتن‌ها و نوع بار (خانگی، جهیزیه، اداری یا کالای مجاز) را یادداشت کنید. مشخص بودن ابعاد وسایل غیرقابل‌چیدن کمک می‌کند مشاوران در همان گفت‌وگوی نخست دو متراژ نزدیک را برای مقایسه به شما پیشنهاد دهند.',
+      'همچنین محله مبدأ بارگیری در تهران یا کرج، طبقه ساختمان، وجود یا نبود آسانسور باربر و تاریخ احتمالی شروع و پایان نگهداری را آماده داشته باشید. این اطلاعات برای سنجش مسیر تا شعب غرب، جنوب یا شرق تهران و برآورد حمل‌ونقل ضروری است.'
+    ]
+    : [
+      'فرایند انتخاب فضا در دپو سازگار از نیازسنجی واقعی آغاز می‌شود، نه از حدس متراژ. کارشناسان ما بر اساس نوع اقلام، قابلیت باز شدن قطعات مبلمان و تعداد کارتن‌ها بررسی می‌کنند که آیا یک انبار اتاقی کوچک کفایت می‌کند یا کانتینر مستقل گزینه پایدارتری است.',
+      'نوع استفاده در طول دوره نیز در انتخاب نهایی نقش دارد: اگر تا پایان قرارداد به وسایل مراجعه نمی‌کنید چیدمان متراکم به‌صرفه‌تر است، اما برای دسترسی دوره‌ای به بایگانی یا کالا باید مسیر راهرو از ابتدا در مساحت فضا محاسبه شود.'
+    ];
+  const outputParagraphs = isContact
+    ? [
+      'در پایان تماس با شماره‌های دپو سازگار، باید تصویر روشنی از متراژهای پیشنهادی، شعب نزدیک به مسیر شما، بازه تقریبی هزینه و زمان پیشنهادی بازدید داشته باشید. اگر برای انتخاب دقیق‌تر نیاز به عکس وسایل یا اندازه‌گیری مجدد باشد، کارشناسان پیش از اعزام خودرو آن را با شما هماهنگ می‌کنند.',
+      `${profile.trust}. در صورت داشتن شرایط ویژه مثل نگهداری جهیزیه حساس، اسناد طبقه‌بندی‌شده یا نیاز به تردد منظم خودروی باری، حتماً این موارد را در زمان تماس مطرح کنید تا گزینه متناسب پیشنهاد شود.`
+    ]
+    : [
+      'رویکرد دپو سازگار بر شفافیت میان برآورد اولیه و مشخصات واقعی فضاست. به جای وعده‌های کلی و تبلیغاتی، به متقاضیان کمک می‌کنیم ابعاد مفید، نوع قفل، وضعیت کف و سقف و شرایط دسترسی را پیش از بارگیری حضوری ارزیابی کنند.',
+      `${profile.trust}. باور ما این است که مقایسه هم‌زمان اجاره ماهانه، هزینه حمل‌ونقل و امنیت نگهداری مانع تحمیل متراژ اضافه یا انتخاب فضای نامناسب به خانواده‌ها و کسب‌وکارها می‌شود.`
+    ];
+  const visitParagraphs = isContact
+    ? [
+      'پس از هماهنگی تلفنی، هنگام بازدید حضوری از شعبه پیشنهادی، ابعاد داخلی مفید، سلامت در و قفل، وضعیت کف و آب‌بندی سقف، نور و دسترسی خودروی باربری را کنترل کنید و ساعات مراجعه مجاز را از مسئول شعبه بپرسید.',
+      'پیش از نهایی کردن تحویل بار، مشخصات دقیق فضا، مدت قرارداد، مبلغ ماهانه، شیوه تمدید یا تخلیه، تعرفه خدمات جانبی و فهرست تحویل را به‌صورت مکتوب دریافت و یک نسخه از مدارک را نزد خود نگهداری کنید.'
+    ]
+    : [
+      'بازدید پیش از امضای قرارداد بخش کلیدی معیارهای کاری دپو سازگار است؛ زیرا عنوان کلی «انبار» گویای جزئیات اجرایی نیست. بررسی حضوری بدنه، تهویه، نظافت، نگهبانی و محل توقف خودرو تردیدهای پیش از اسباب‌کشی را برطرف می‌کند.',
+      'تمامی توافق‌های شفاهی شامل شرایط حفاظت، محدودیت کالاهای ممنوعه، مسئولیت خسارت، بیمه احتمالی و قوانین تردد باید دقیقاً در متن قرارداد درج شوند تا در طول دوره نگهداری مرجع روشنی در دسترس باشد.'
+    ];
+  return `<section class="page-hero">
   <div class="container page-hero-grid">
     <div>
-      <span class="eyebrow">${page.slug === 'contact' ? 'راه‌های ارتباط و رزرو' : 'رویکرد و معیارهای کار'}</span>
+      <span class="eyebrow">${isContact ? 'راه‌های ارتباط و رزرو' : 'رویکرد و معیارهای کار'}</span>
       <h1>${escapeHtml(page.h1)}</h1>
       <p class="lead">${escapeHtml(page.description)}</p>
     </div>
-    ${figurePicture(infoImageKey(page.slug), page.h1, 'page-hero-image', page.slug === 'contact' ? 'پشتیبانی دپو سازگار؛ برای دریافت نشانی گزینه موجود و هماهنگی بازدید تماس بگیرید.' : 'نمونه کانتینر اداری و دپو؛ ویژگی‌های هر فضا در مشاوره بررسی می‌شود.', { figureClass: 'page-hero-figure' })}
+    ${figurePicture(infoImageKey(page.slug), page.h1, 'page-hero-image', isContact ? 'پشتیبانی دپو سازگار؛ برای دریافت نشانی گزینه موجود و هماهنگی بازدید تماس بگیرید.' : 'نمونه کانتینر اداری و دپو؛ ویژگی‌های هر فضا در مشاوره بررسی می‌شود.', { figureClass: 'page-hero-figure' })}
   </div>
 </section>
 <article class="section article-shell">
@@ -739,30 +909,32 @@ const infoPageContent = (page, profile) => `<section class="page-hero">
     <p class="article-intro">دپو سازگار با تمرکز بر ${profile.focus} فعالیت می‌کند. مسئله اصلی فقط پیدا کردن چند متر فضای خالی نیست؛ اندازه، نوع وسایل، مسیر حمل، مدت نگهداری، نحوه مراجعه و شرایط واقعی فضای پیشنهادی باید کنار هم قرار گیرند. نقطه شروع می‌تواند <a href="ejare-anbar-tehran.html">راهنمای اجاره انبار تهران</a>، <a href="ejare-anbar-containeri-tehran.html">معرفی انبار کانتینری</a> یا <a href="depo-lavazem-khaneh.html">راهنمای دپو وسایل خانه</a> باشد.</p>
     <p>${profile.approach}. این رویکرد کمک می‌کند تفاوت میان یک برآورد اولیه و پیشنهاد نهایی روشن بماند. موجودی و قیمت می‌تواند با زمان تغییر کند، بنابراین اطلاعات مربوط به محل، امکانات و هزینه برای همان گزینه و تاریخ تماس تأیید می‌شود.</p>
 
-    <h2>${page.slug === 'contact' ? 'پیش از تماس چه چیزهایی آماده کنید؟' : 'از نیازسنجی تا انتخاب فضای مناسب'}</h2>
-    <p>فهرست وسایل را به اقلام بزرگ، کارتن‌ها و موارد حساس تقسیم کنید. ابعاد کمد، تخت، یخچال، مبل یا تجهیزات تجاری را بنویسید و مشخص کنید کدام قطعات باز می‌شوند. محله مبدأ، طبقه، وجود آسانسور و محدودیت توقف خودروی باری نیز برای برآورد حمل اهمیت دارند.</p>
-    <p>زمان شروع و مدت تقریبی را واقع‌بینانه اعلام کنید. قرارداد کوتاه‌مدت با دسترسی مکرر به چیدمان متفاوتی از دپوی بلندمدت و بدون مراجعه نیاز دارد. اگر تاریخ پایان نامعلوم است، شرایط تمدید و افزایش احتمالی هزینه را پیش از امضا بخوانید.</p>
+    <h2>${isContact ? 'پیش از تماس چه چیزهایی آماده کنید؟' : 'از نیازسنجی تا انتخاب فضای مناسب'}</h2>
+    <p>${prepParagraphs[0]}</p>
+    <p>${prepParagraphs[1]}</p>
 
     <h2>یک مشاوره مفید چه خروجی‌ای دارد؟</h2>
-    <p>در پایان گفت‌وگوی اولیه باید بدانید چه اندازه‌هایی ارزش بازدید دارند، کدام اطلاعات هنوز ناقص است و هزینه‌های جانبی احتمالی چیست. پاسخ خوب لزوماً یک عدد فوری نیست؛ گاهی عکس وسایل، اندازه‌گیری یک قطعه یا بررسی مسیر لازم است تا از اجاره فضای نامتناسب جلوگیری شود.</p>
-    <p>${profile.trust}. اگر ویژگی خاصی برای شما حیاتی است، آن را از ابتدا مطرح کنید. برای مثال دسترسی دوره‌ای، نگهداری اسناد، حساسیت وسایل به رطوبت یا وزن بالای کالا می‌تواند نوع فضای مناسب و شیوه چیدمان را تغییر دهد.</p>
-    ${midCta(page, page.slug === 'contact' ? 'برای مشاوره، اطلاعات بار را آماده کنید' : 'انتخاب آگاهانه را از یک گفت‌وگوی روشن شروع کنید')}
+    <p>${outputParagraphs[0]}</p>
+    <p>${outputParagraphs[1]}</p>
+    ${midCta(page, isContact ? 'برای مشاوره، اطلاعات بار را آماده کنید' : 'انتخاب آگاهانه را از یک گفت‌وگوی روشن شروع کنید')}
 
     <h2>بازدید و قرارداد را جدی بگیرید</h2>
-    <p>در بازدید، ابعاد مفید، وضعیت کف و سقف، در و قفل، آثار رطوبت یا خوردگی، نظافت و دسترسی خودرو را ببینید. درباره روش حفاظت، ساعات مراجعه، اقلام ممنوعه، بیمه و مسئولیت خسارت سؤال کنید. ادعای کلی را به مشاهده و بند روشن قرارداد تبدیل کنید.</p>
-    <p>مشخصات فضا، مدت، مبلغ، شیوه پرداخت، شرایط تمدید و تخلیه، خدمات جانبی و فهرست تحویل باید مکتوب باشند. از وضعیت ظاهری اقلام مهم عکس بگیرید و رسیدها را خارج از انبار نگه دارید. این مستندات برای هر دو طرف مرجع شفاف‌تری می‌سازند.</p>
+    <p>${visitParagraphs[0]}</p>
+    <p>${visitParagraphs[1]}</p>
 
-    <h2>${page.slug === 'contact' ? 'تمام راه‌های تماس' : 'تعهد به ارتباط شفاف'}</h2>
+    <h2>${isContact ? 'تمام راه‌های تماس' : 'تعهد به ارتباط شفاف'}</h2>
     <p>${profile.cta} شماره‌های ثابت برای گفت‌وگوی اداری و خطوط همراه برای دسترسی بیشتر درج شده‌اند. اگر یک خط پاسخ نداد، از شماره دیگر استفاده کنید؛ اطلاعاتی که آماده کرده‌اید باعث می‌شود ادامه گفت‌وگو منسجم بماند.</p>
-    <a class="management-contact-card" href="tel:${managementPhone[0]}">
-      <span>شماره مدیریت</span>
-      <strong class="dir-ltr">${managementPhone[1]}</strong>
-      <small>برای پیگیری مدیریتی، هماهنگی ویژه یا درخواست‌های حساس‌تر از این خط استفاده کنید.</small>
-    </a>
-    <div class="contact-directory" aria-label="فهرست کامل شماره‌های تماس">
-      ${phones.map(([raw, display], index) => `<div><span>${raw === managementPhone[0] ? 'همراه مدیریت' : index < 4 ? 'تلفن ثابت' : 'تلفن همراه'}</span><a href="tel:${raw}" class="dir-ltr">${display}</a></div>`).join('')}
+    <div class="management-contact-card">
+      <span>شماره‌های مدیریت</span>
+      <div class="management-phone-links">
+        ${managementPhones.map(([raw, display]) => `<a class="management-contact-link dir-ltr" href="tel:${raw}" aria-label="تماس مستقیم با مدیریت ${display}">${display}</a>`).join('')}
+      </div>
+      <small>برای پیگیری مدیریتی، هماهنگی ویژه یا درخواست‌های حساس‌تر از این شماره‌ها استفاده کنید.</small>
     </div>
-    ${page.slug === 'contact' ? `
+    <div class="contact-directory" aria-label="فهرست کامل شماره‌های تماس">
+      ${phones.map(([raw, display], index) => `<div><span>${managementPhoneSet.has(raw) ? 'همراه مدیریت' : index < 4 ? 'تلفن ثابت' : 'تلفن همراه'}</span><a href="tel:${raw}" class="dir-ltr">${display}</a></div>`).join('')}
+    </div>
+    ${isContact ? `
     <h2>شعب استان تهران، پوشش استان البرز و اطلاعات لازم هنگام تماس</h2>
     <p>دپو سازگار در غرب، جنوب و شرق استان تهران شعب فعال دارد و درخواست‌های <a href="ejare-anbar-karaj.html">اجاره انبار در کرج و استان البرز</a> را نیز پوشش می‌دهد. برای مقایسه منطقه‌ای می‌توانید راهنمای <a href="ejare-anbar-gharb-tehran.html">غرب تهران</a>، <a href="ejare-anbar-shargh-tehran.html">شرق تهران</a> و <a href="ejare-anbar-jonoub-tehran.html">جنوب تهران</a> را بخوانید. ظرفیت و نشانی دقیق ورودی هر شعبه هنگام تماس تأیید می‌شود.</p>
     ${branchCards('branch-groups-contact')}
@@ -775,11 +947,11 @@ const infoPageContent = (page, profile) => `<section class="page-hero">
     ])}
     <div class="contact-callout">
       <strong>برای تماس آماده‌اید؟</strong>
-      <p>فهرست اولیه وسایل را کنار دستتان بگذارید و از پنل تماس، یکی از ۹ خط پاسخ‌گویی را انتخاب کنید.</p>
-      ${phoneSheetButton('نمایش همه شماره‌ها', 'btn btn-primary', 'نمایش ۹ شماره تماس دپو سازگار')}
+      <p>فهرست اولیه وسایل را کنار دستتان بگذارید و از پنل تماس، یکی از ۱۰ خط پاسخ‌گویی را انتخاب کنید.</p>
+      ${phoneSheetButton('نمایش همه شماره‌ها', 'btn btn-primary', 'نمایش ۱۰ شماره تماس دپو سازگار')}
     </div>
     ` : ''}
-    <p>برای حفظ دقت، قیمت و ویژگی‌ها را در پیام یا قرارداد نهایی مرور کنید. اطلاعات شفاهی در تماس نخست ممکن است بر اساس برآورد حجم باشد. پیش از اعزام خودرو، نشانی دقیق، زمان تحویل، نام هماهنگ‌کننده و مبلغ‌های توافق‌شده را یک‌جا ثبت کنید.</p>
+    <p>${isContact ? 'پیش از اعزام خودرو، نشانی دقیق، زمان تحویل، نام هماهنگ‌کننده و مبلغ‌های توافق‌شده را یک‌جا ثبت کنید تا روز حمل با کمترین تأخیر انجام شود.' : 'همکاری با دپو سازگار به معنای دسترسی به اطلاعات دقیق پیش از تصمیم است؛ پیش از حمل نهایی، نشانی شعبه، مشخصات قرارداد و زمان تحویل را همراه رسیدها ثبت و نگهداری کنید.'}</p>
     ${relatedLinks([
       ['ejare-anbar-tehran.html', 'راهنمای اجاره انبار'],
       ['ejare-anbar-containeri-tehran.html', 'اجاره انبار کانتینری'],
@@ -790,6 +962,7 @@ const infoPageContent = (page, profile) => `<section class="page-hero">
     ])}
   </div>
 </article>`;
+};
 
 const homeContent = (page) => `<section class="home-hero">
   <div class="home-hero-media" aria-hidden="true">${picture('hero', '', 'home-hero-image', { eager: true })}</div>
@@ -1100,14 +1273,14 @@ const schemaGraph = (page, faqs) => {
         '@id': `${baseSiteUrl}/#organization`,
         name: 'دپو سازگار',
         url: baseSiteUrl,
-        logo: { '@type': 'ImageObject', url: `${baseSiteUrl}/assets/images/brand-mark.svg`, width: 512, height: 512 },
+        logo: { '@type': 'ImageObject', url: `${baseSiteUrl}/assets/images/brand-mark.png`, width: 512, height: 512 },
         telephone: phones.map(([raw]) => raw),
         areaServed: servedAreas,
         keywords: 'اجاره انبار استان تهران، اجاره انبار استان البرز، اجاره انبار تهران، اجاره انبار کرج، انبار کانتینری، دپو لوازم خانه',
         contactPoint: phones.map(([raw], index) => ({
           '@type': 'ContactPoint',
           telephone: raw,
-          contactType: raw === managementPhone[0] ? 'management' : index < 4 ? 'customer service' : 'sales',
+          contactType: managementPhoneSet.has(raw) ? 'management' : index < 4 ? 'customer service' : 'sales',
           areaServed: ['استان تهران', 'استان البرز', 'تهران', 'کرج'],
           availableLanguage: 'Persian'
         }))
@@ -1118,7 +1291,7 @@ const schemaGraph = (page, faqs) => {
         name: 'دپو سازگار',
         url: baseSiteUrl,
         image: `${baseSiteUrl}/assets/images/og-cover.jpg`,
-        logo: `${baseSiteUrl}/assets/images/brand-mark.svg`,
+        logo: `${baseSiteUrl}/assets/images/brand-mark.png`,
         additionalType: 'https://schema.org/SelfStorage',
         telephone: phones.map(([raw]) => raw),
         description: 'خدمات مشاوره و هماهنگی اجاره انبار، انبار کانتینری و دپوی لوازم در استان تهران و استان البرز',
@@ -1129,7 +1302,7 @@ const schemaGraph = (page, faqs) => {
           '@id': `${baseSiteUrl}/#branch-${branch.code}`,
           name: `دپو سازگار؛ شعبه ${branch.name}`,
           branchCode: branch.code,
-          telephone: managementPhone[0],
+          telephone: managementPhones[0][0],
           areaServed: { '@type': 'Place', name: branch.name },
           parentOrganization: { '@id': `${baseSiteUrl}/#localbusiness` }
         })),
@@ -1141,12 +1314,7 @@ const schemaGraph = (page, faqs) => {
         url: baseSiteUrl,
         name: 'دپو سازگار',
         inLanguage: 'fa-IR',
-        publisher: { '@id': `${baseSiteUrl}/#organization` },
-        potentialAction: {
-          '@type': 'SearchAction',
-          target: `${baseSiteUrl}/?s={search_term_string}`,
-          'query-input': 'required name=search_term_string'
-        }
+        publisher: { '@id': `${baseSiteUrl}/#organization` }
       },
       {
         '@type': 'Service',
@@ -1176,7 +1344,7 @@ const schemaGraph = (page, faqs) => {
       ...(district ? [{
         '@type': 'ItemList',
         '@id': `${url}#neighborhoods`,
-        name: `محله های تحت پوشش ${district.label}`,
+        name: `محله‌های تحت پوشش ${district.label}`,
         itemListElement: districtLocalLinks(page.slug).map(([href, label], index) => ({
           '@type': 'ListItem',
           position: index + 1,
@@ -1189,6 +1357,9 @@ const schemaGraph = (page, faqs) => {
         '@id': `${url}#article`,
         headline: page.h1,
         description: page.description,
+        image: `${baseSiteUrl}/assets/images/og-cover.jpg`,
+        datePublished: '2026-07-01',
+        dateModified: buildDate,
         inLanguage: 'fa-IR',
         mainEntityOfPage: url,
         author: { '@id': `${baseSiteUrl}/#organization` },
@@ -1206,6 +1377,7 @@ const header = (page, faqs) => {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="format-detection" content="telephone=no">
   <title>${escapeHtml(page.title)}</title>
   <meta name="description" content="${escapeHtml(page.description)}">
   <meta name="robots" content="index,follow,max-image-preview:large">
@@ -1335,7 +1507,76 @@ for (const page of pages) {
   wordCounts.push(`${filename}: ${wordCount}`);
 }
 
-const buildDate = new Date().toISOString().slice(0, 10);
+const renderNotFoundPage = () => `<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="format-detection" content="telephone=no">
+  <title>صفحه پیدا نشد | دپو سازگار</title>
+  <meta name="description" content="صفحه موردنظر در دپو سازگار پیدا نشد. برای انتخاب متراژ انبار، مشاهده شعب تهران و کرج یا تماس با مشاوران به صفحه اصلی بروید.">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#0F2742">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <style>${criticalCss}</style>
+  <link rel="preload" href="assets/css/style.css?v=${assetVersion}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="assets/css/style.css?v=${assetVersion}"></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="index.html" aria-label="دپو سازگار؛ صفحه اصلی">
+        <img src="assets/images/brand-mark.svg" width="512" height="512" alt="">
+        <span class="brand-copy"><strong>دپو سازگار</strong><small>فضای امن، انتخاب دقیق</small></span>
+      </a>
+      <nav class="desktop-nav" aria-label="ناوبری اصلی">
+        <a href="index.html">خانه</a>
+        <a href="ejare-anbar-tehran.html">اجاره انبار</a>
+        <a href="ejare-anbar-containeri-tehran.html">انبار کانتینری</a>
+        <a href="gheymat-ejare-anbar-tehran.html">قیمت</a>
+        <a href="depo-lavazem-khaneh.html">دپو لوازم خانه</a>
+        <a href="bastebandi-lavazem-anbar.html">بسته‌بندی</a>
+        <a href="ejare-anbar-karaj.html">استان البرز</a>
+        <a href="about.html">درباره ما</a>
+        <a href="contact.html">تماس</a>
+      </nav>
+      <button class="header-phone" type="button" data-sheet-open="phone-sheet" aria-haspopup="dialog" aria-controls="phone-sheet" aria-expanded="false">تماس فوری</button>
+      <button id="mobile-menu-btn" class="menu-button" type="button" aria-label="باز کردن منوی اصلی" aria-controls="mobile-menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="mobile-nav" aria-label="ناوبری موبایل" hidden>
+      <a href="index.html">خانه</a><a href="ejare-anbar-tehran.html">اجاره انبار</a><a href="ejare-anbar-containeri-tehran.html">انبار کانتینری</a><a href="gheymat-ejare-anbar-tehran.html">قیمت اجاره انبار</a><a href="depo-lavazem-khaneh.html">دپو لوازم خانه</a><a href="bastebandi-lavazem-anbar.html">بسته‌بندی</a><a href="haml-o-naghl-anbar.html">حمل‌ونقل</a><a href="chideman-anbar.html">چیدمان</a><a href="ejare-anbar-karaj.html">استان البرز</a><a href="about.html">درباره ما</a><a href="contact.html">تماس با ما</a>
+    </nav>
+  </header>
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container content-narrow">
+        <span class="eyebrow">خطای ۴۰۴</span>
+        <h1>صفحه موردنظر پیدا نشد</h1>
+        <p class="lead">نشانی واردشده تغییر کرده یا وجود ندارد. می‌توانید از مسیرهای اصلی زیر ادامه دهید یا با مشاوران دپو سازگار تماس بگیرید.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="index.html">بازگشت به صفحه اصلی</a>
+          ${phoneSheetButton('تماس با مشاوران', 'btn btn-secondary', 'نمایش ۱۰ شماره تماس دپو سازگار')}
+        </div>
+        ${relatedLinks([
+          ['ejare-anbar-tehran.html', 'راهنمای اجاره انبار در تهران'],
+          ['ejare-anbar-containeri-tehran.html', 'اجاره انبار کانتینری'],
+          ['ejare-anbar-karaj.html', 'اجاره انبار در کرج'],
+          ['gheymat-ejare-anbar-tehran.html', 'قیمت اجاره انبار'],
+          ['contact.html', 'تماس با دپو سازگار']
+        ])}
+      </div>
+    </section>
+  </main>
+${footer()}`;
+
+fs.writeFileSync(path.join(outputDir, '404.html'), renderNotFoundPage(), 'utf8');
+
 const sitemapPriority = (page) => {
   if (page.slug === 'index') return '1.0';
   if (['ejare-anbar-tehran', 'ejare-anbar-containeri-tehran', 'depo-lavazem-khaneh'].includes(page.slug)) return '0.9';
