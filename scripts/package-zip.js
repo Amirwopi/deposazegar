@@ -38,38 +38,64 @@ const toDosDateTime = (date) => {
   return { dosTime, dosDate };
 };
 
-const collectFiles = (dir, prefix = '') => {
-  const entries = fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name));
-  const files = [];
-  for (const entry of entries) {
-    const fullPath = path.join(dir, entry.name);
-    const relPath = prefix ? `${prefix}/${entry.name}` : entry.name;
-    if (entry.isDirectory()) {
-      files.push(...collectFiles(fullPath, relPath));
-    } else if (entry.isFile()) {
-      files.push({ fullPath, relPath });
+const getUnixExternalAttr = (relPath, isDirectory) => {
+  if (isDirectory) {
+    return ((0o040755 << 16) | 0x10) >>> 0;
+  }
+  const fileMode = relPath === 'storage/.admin-setup-token' ? 0o100600 : 0o100644;
+  return (fileMode << 16) >>> 0;
+};
+
+const collectEntries = (dir, prefix = '') => {
+  const dirents = fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name));
+  const entries = [];
+  for (const dirent of dirents) {
+    const fullPath = path.join(dir, dirent.name);
+    const relPath = prefix ? `${prefix}/${dirent.name}` : dirent.name;
+    if (dirent.isDirectory()) {
+      entries.push({ fullPath, relPath: `${relPath}/`, isDirectory: true });
+      entries.push(...collectEntries(fullPath, relPath));
+    } else if (dirent.isFile()) {
+      entries.push({ fullPath, relPath, isDirectory: false });
     }
   }
-  return files;
+  return entries;
 };
 
 const createZipArchive = (dirPath, zipPath) => {
-  const files = collectFiles(dirPath);
+  const entries = collectEntries(dirPath);
   const localParts = [];
   const centralParts = [];
   let offset = 0;
+  let fileCount = 0;
+  let dirCount = 0;
 
-  for (const file of files) {
-    const rawData = fs.readFileSync(file.fullPath);
-    const stat = fs.statSync(file.fullPath);
+  for (const entry of entries) {
+    const stat = fs.statSync(entry.fullPath);
     const { dosTime, dosDate } = toDosDateTime(stat.mtime);
-    const nameBuf = Buffer.from(file.relPath, 'utf8');
-    const crc = crc32(rawData);
+    const nameBuf = Buffer.from(entry.relPath, 'utf8');
+    const rawData = entry.isDirectory ? Buffer.alloc(0) : fs.readFileSync(entry.fullPath);
+    const crc = entry.isDirectory ? 0 : crc32(rawData);
 
-    const compressedData = zlib.deflateRawSync(rawData, { level: 9 });
-    const useDeflate = compressedData.length < rawData.length;
-    const payload = useDeflate ? compressedData : rawData;
-    const method = useDeflate ? 8 : 0;
+    let payload = rawData;
+    let method = 0;
+    if (!entry.isDirectory && rawData.length > 0) {
+      const compressedData = zlib.deflateRawSync(rawData, { level: 9 });
+      if (compressedData.length < rawData.length) {
+        payload = compressedData;
+        method = 8;
+      }
+    }
+
+    const externalAttr = getUnixExternalAttr(entry.relPath, entry.isDirectory);
+    if ((externalAttr >>> 16) === 0) {
+      throw new Error(`Refusing to write zero POSIX permissions for ${entry.relPath}`);
+    }
+    if (entry.isDirectory) {
+      dirCount += 1;
+    } else {
+      fileCount += 1;
+    }
 
     const localHeader = Buffer.alloc(30);
     localHeader.writeUInt32LE(0x04034b50, 0);
@@ -102,7 +128,7 @@ const createZipArchive = (dirPath, zipPath) => {
     centralHeader.writeUInt16LE(0, 32);
     centralHeader.writeUInt16LE(0, 34);
     centralHeader.writeUInt16LE(0, 36);
-    centralHeader.writeUInt32LE(0, 38);
+    centralHeader.writeUInt32LE(externalAttr, 38);
     centralHeader.writeUInt32LE(offset, 42);
 
     centralParts.push(centralHeader, nameBuf);
@@ -114,16 +140,16 @@ const createZipArchive = (dirPath, zipPath) => {
   eocd.writeUInt32LE(0x06054b50, 0);
   eocd.writeUInt16LE(0, 4);
   eocd.writeUInt16LE(0, 6);
-  eocd.writeUInt16LE(files.length, 8);
-  eocd.writeUInt16LE(files.length, 10);
+  eocd.writeUInt16LE(entries.length, 8);
+  eocd.writeUInt16LE(entries.length, 10);
   eocd.writeUInt32LE(centralDir.length, 12);
   eocd.writeUInt32LE(offset, 16);
   eocd.writeUInt16LE(0, 20);
 
   fs.writeFileSync(zipPath, Buffer.concat([...localParts, centralDir, eocd]));
-  return files.length;
+  return { totalEntries: entries.length, fileCount, dirCount };
 };
 
-const totalEntries = createZipArchive(sourceDir, outputZipPath);
+const { fileCount, dirCount } = createZipArchive(sourceDir, outputZipPath);
 const sizeMb = (fs.statSync(outputZipPath).size / (1024 * 1024)).toFixed(2);
-console.log(`Created cPanel-ready archive: public_html_ready.zip (${totalEntries} files, ${sizeMb} MB).`);
+console.log(`Created cPanel-ready archive: public_html_ready.zip (${fileCount} files, ${dirCount} dirs, ${sizeMb} MB).`);
