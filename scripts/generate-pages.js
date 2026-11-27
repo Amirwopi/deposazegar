@@ -245,14 +245,14 @@ const bottomSheets = () => `
         <strong>برای انتخاب متراژ، مسیر شعبه و زمان بازدید تماس بگیرید.</strong>
       </div>
     </div>
-    <p class="sheet-intro">برای انتخاب متراژ، استعلام شرایط شعب و هماهنگی بازدید با یکی از ۱۰ شماره زیر تماس بگیرید.</p>
-    <div class="sheet-phone-grid">${phoneLinks('sheet-phone-link')}</div>
     <div class="management-phone-card">
       <span>ارتباط مستقیم با مدیریت</span>
       <div class="management-sheet-links">
         ${managementPhones.map(([raw, display]) => `<a class="management-sheet-link dir-ltr" href="tel:${raw}" aria-label="تماس مستقیم با مدیریت دپو سازگار ${display}">${display}</a>`).join('')}
       </div>
     </div>
+    <p class="sheet-intro">برای انتخاب متراژ، استعلام شرایط شعب و هماهنگی بازدید با یکی از ۱۰ شماره زیر تماس بگیرید.</p>
+    <div class="sheet-phone-grid">${phoneLinks('sheet-phone-link')}</div>
   </div>
 </section>
 <section id="locations-sheet" class="bottom-sheet locations-sheet" role="dialog" aria-modal="true" aria-labelledby="locations-sheet-title" hidden>
